@@ -1,0 +1,59 @@
+#!/bin/sh
+# Start the solver on the accepted mesh and save the computed fields.
+#
+# Pipeline:
+#   Allreconstruct         — only for a mesh accepted before its global copy
+#                            was recorded: runs that step once, here, before
+#                            the fields are initialized; a recorded outcome
+#                            (succeeded or failed) is never repeated
+#   setFields (parallel)   — fill water region below z=0
+#   renumberMesh (parallel)— bandwidth reduction
+#   interFoam (parallel)   — air and water in physical time
+#   reconstructPar         — recombine parallel time series onto the global
+#                            mesh written by Allreconstruct; display-only:
+#                            skipped with a message if that step did not
+#                            succeed, and the script then exits with the
+#                            solver's status
+#
+cd ${0%/*} || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+if [ ! -f .shipcfd_mesh_reconstruction ]
+then
+    if [ -f log.reconstructParMesh ]
+    then
+        mv log.reconstructParMesh log.reconstructParMesh.earlier
+    fi
+    ./Allreconstruct || echo "Allsolve: continuing without the global mesh copy; reconstructPar will be skipped." >&2
+fi
+
+runParallel setFields || exit $?
+
+runParallel renumberMesh -overwrite || exit $?
+
+runParallel $(getApplication)
+solved=$?
+
+if [ "$solved" -ne 0 ]
+then
+    echo "Allsolve: solver failed (exit $solved); saved parallel output is retained. Reconstructed display fields were not requested." >&2
+    exit "$solved"
+fi
+
+if [ "$(cat .shipcfd_mesh_reconstruction 2>/dev/null)" != succeeded ]
+then
+    echo "Allsolve: reconstructPar skipped; reconstructed mesh and fields unavailable." >&2
+    echo "It needs the global mesh from the serial reconstructParMesh -constant" >&2
+    echo "step (Allreconstruct), which did not succeed for this mesh (see" >&2
+    echo ".shipcfd_mesh_reconstruction and log.reconstructParMesh). The solve's" >&2
+    echo "outcome is unaffected; its parallel results remain in processor*/." >&2
+    exit $solved
+fi
+
+if ! runApplication reconstructPar
+then
+    echo "Allsolve: reconstructPar failed; the solver completed and its parallel results are retained. Reconstructed display fields are unavailable." >&2
+fi
+exit "$solved"
+
+#------------------------------------------------------------------------------

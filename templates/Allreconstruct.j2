@@ -1,0 +1,42 @@
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{# SPDX-FileCopyrightText: 2026 OpenNAOE #}
+#!/bin/sh
+# Build a global copy of the accepted processor meshes for display and field reconstruction.
+#
+# Pipeline:
+{% if parallel %}
+#   reconstructParMesh -constant — global hull-conforming mesh in
+#                            constant/polyMesh, for display, serial
+#                            inspection and the final reconstructPar. It
+#                            holds the whole mesh in one process, so it can
+#                            need more memory than any one parallel rank.
+#
+# The outcome is recorded in .shipcfd_mesh_reconstruction ("succeeded" or
+# "failed"). A failure leaves the accepted processor meshes unchanged: the
+# solver still runs on them, and Allsolve skips reconstructPar, so the
+# reconstructed fields are unavailable while the solve's outcome is unchanged.
+{% else %}
+#   (none: with one core, constant/polyMesh is already the global mesh)
+{% endif %}
+#
+cd ${0%/*} || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+rm -f .shipcfd_mesh_reconstruction
+{% if parallel %}
+
+if runApplication reconstructParMesh -constant \
+    && grep -Eq '^[[:space:]]*End[[:space:]]*$' log.reconstructParMesh \
+    && ! grep -q 'FOAM FATAL' log.reconstructParMesh
+then
+    echo succeeded > .shipcfd_mesh_reconstruction
+else
+    echo failed > .shipcfd_mesh_reconstruction
+    echo "Allreconstruct: reconstructParMesh -constant failed (see log.reconstructParMesh)." >&2
+    echo "The reconstructed mesh is unavailable for display; mesh acceptance is unchanged." >&2
+    echo "Allsolve still runs the solver but skips reconstructPar (fields unavailable)." >&2
+    exit 1
+fi
+{% endif %}
+
+#------------------------------------------------------------------------------

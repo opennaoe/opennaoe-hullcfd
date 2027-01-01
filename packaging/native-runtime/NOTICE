@@ -1,0 +1,57 @@
+OpenNAOE Hull Resistance CFD, version 2.0.0
+Copyright 2026 OpenNAOE
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version. It is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. LICENSE has the full terms. LICENSING.md
+gives an additional permission, under section 7 of the licence, to combine
+the program with GSW-Python, and the licence of each part.
+
+The source of this version is at
+https://github.com/opennaoe/opennaoe-hullcfd, under the tag v2.0.0.
+
+The case templates in templates/ are under the same licence. The OpenFOAM
+dictionaries among them were developed starting from OpenFOAM's DTCHullMoving
+tutorial ($FOAM_TUTORIALS/multiphase/interFoam/RAS/DTCHullMoving, OpenFOAM
+v2412); those of the Quick estimate also follow the motorBike tutorial of
+simpleFoam. The run scripts among them, and the cluster run scripts
+scripts/run_mesh.sh and scripts/run_solve_time_accurate.sh, use OpenFOAM's
+RunFunctions. The tool runs OpenFOAM as a separate program.
+
+Original prose is under CC BY 4.0, and the analytic Wigley example under CC0.
+The OpenNAOE name and logo are not licensed
+(LICENSES/LicenseRef-OpenNAOE-NotLicensed.txt); the logo in
+shipcfd/gui/static/opennaoe-logo.svg is an OpenNAOE brand asset, used here for
+the project's own interface.
+
+The resistance terms of Holtrop and Mennen (1982) with the revisions of
+Holtrop (1984) that the Quick estimate uses are those of the Python reference
+implementation of the OpenNAOE Resistance and Propulsion tool, under the MIT
+licence (LICENSES/MIT.txt; copyright 2026 OpenNAOE contributors).
+
+This offering is not approved or endorsed by OpenCFD Limited, producer
+and distributor of the OpenFOAM software via www.openfoam.com, and owner
+of the OPENFOAM® and OpenCFD® trade marks.
+
+Third-party notices retained in this installation package
+--------------------------------------------------------
+GSW-Python 3.6.23 (a separately installed dependency): its unmodified upstream
+licence is LICENSE.GSW-Python-3.6.23.txt, from
+https://github.com/TEOS-10/GSW-Python/blob/v3.6.23/LICENSE.txt .
+Copyright (c) 2011 SCOR/IAPSO WG127; copyright 2017-2020 Eric Firing and
+contributors. The GSW terms include a no-modification condition; they must
+not be replaced by the ordinary BSD-3-Clause text. GSW is obtained separately from the OpenNAOE runtime.
+
+The reports are set in Arimo, regular and bold, version 1.33, in shipcfd/fonts/.
+Copyright 2010 Google Inc. The fonts are under the SIL Open Font License 1.1, in
+LICENSES/OFL-1.1.txt, and are reduced here to the Latin, Greek and Cyrillic letters
+and the signs that a report can use. A report exported as a PDF is made on your
+computer with Matplotlib (a separately installed dependency) and embeds subsets of
+Arimo. For a character that Arimo lacks, it embeds a subset of the DejaVu fonts that
+Matplotlib supplies. These derive from Bitstream Vera. The applicable font notice is in
+LICENSES/Bitstream-Vera.txt. The DejaVu changes are in the public domain.
+
+OpenFOAM, Open MPI, CPython and the Python dependencies are installed separately under their respective terms.

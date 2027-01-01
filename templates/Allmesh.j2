@@ -1,0 +1,46 @@
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{# SPDX-FileCopyrightText: 2026 OpenNAOE #}
+#!/bin/sh
+# Build the hull mesh and write the mesh-quality logs. Review the mesh before solving.
+#
+# Pipeline:
+#   surfaceFeatureExtract  — feature edges from hull.stl
+#   blockMesh              — near-isotropic background hex (ITTC domain)
+#   decomposePar           — decompose for MPI
+#   snappyHexMesh (parallel) — 3-D refinement, cut hull, snap, add layers
+#                            (writes log.snappyHexMesh — the gate's source)
+#   restore0Dir -processor — copy 0.orig/ → processorN/0/ (final patches)
+#   checkMesh (parallel)   — mesh quality report (log.checkMesh)
+#
+# Acceptance is decided from these logs alone: the parallel checkMesh on the
+# decomposed mesh and the layer-coverage check. The serial global copy
+# (reconstructParMesh -constant) is not part of this script; Allreconstruct
+# runs it after the gate has accepted the mesh, so it cannot block acceptance.
+#
+cd ${0%/*} || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# A new mesh invalidates any earlier record of its global copy.
+rm -f .shipcfd_mesh_reconstruction
+
+runApplication surfaceFeatureExtract
+
+runApplication blockMesh
+
+{% if parallel %}
+runApplication decomposePar
+
+runParallel snappyHexMesh -overwrite
+
+restore0Dir -processor
+
+runParallel checkMesh -latestTime
+{% else %}
+runApplication snappyHexMesh -overwrite
+
+restore0Dir
+
+runApplication checkMesh -latestTime
+{% endif %}
+
+#------------------------------------------------------------------------------

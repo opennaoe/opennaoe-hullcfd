@@ -1,0 +1,926 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-FileCopyrightText: 2026 OpenNAOE */
+body.shipcfd-document{margin:0;color-scheme:light dark;background:light-dark(#fff,#152233)}
+#shipcfd-app{color-scheme:light dark;--ink:light-dark(#182b40,#e2eaf3);--muted:light-dark(#5d6d7e,#a5b5c8);--paper:light-dark(#fff,#152233);--ground:light-dark(#f5f7fa,#0e1928);--line:light-dark(#dce3eb,#34465c);--blue:light-dark(#0a58a8,#82b9f5);--soft:light-dark(#edf4fc,#1c3653);--button:light-dark(#0a58a8,#9ac8fc);--button-ink:light-dark(#fff,#102137);--warm:light-dark(#fff7e8,#392e1d);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);text-align:left;min-width:0;overflow-wrap:anywhere}
+#shipcfd-app *{box-sizing:border-box}
+#shipcfd-app [hidden]{display:none!important}
+#shipcfd-app .app-chrome{position:sticky;top:0;z-index:30;background:var(--paper);box-shadow:0 2px 5px #00000012}
+#shipcfd-app main [id]{scroll-margin-block-start:calc(var(--app-chrome-height,100px) + 12px)}
+#shipcfd-app .wall-warning{margin:0 0 20px;padding:18px;border:2px solid light-dark(#a94c00,#efb267);border-radius:6px;background:var(--warm)}
+#shipcfd-app .wall-warning strong{color:light-dark(#853b00,#ffd5a2)}
+#shipcfd-app .wall-warning p{color:var(--ink);margin:9px 0 13px}
+#shipcfd-app .app-header{display:flex;justify-content:space-between;gap:12px 24px;align-items:center;flex-wrap:wrap;min-height:68px;padding:12px 24px;background:#112c3c;color:#f1f6f9}
+#shipcfd-app .brand-group{display:flex;align-items:center;gap:20px;min-width:0}
+#shipcfd-app .brand{display:flex;align-items:center;flex-shrink:0}
+#shipcfd-app .logo-svg{display:block;width:163px;height:34px;max-width:100%}
+#shipcfd-app .app-name{padding-left:20px;border-left:1px solid #547083;font-size:20px;line-height:1.3;font-weight:600}
+#shipcfd-app .version,#shipcfd-app .tag{font-size:12px;color:var(--muted)}
+#shipcfd-app .app-header .version{color:#c6d4dd;max-width:none;text-align:left}
+#shipcfd-app .app-header .feedback,#shipcfd-app .app-header button.quiet{color:#f1f6f9;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#shipcfd-app .app-header button.quiet{padding:7px 0}
+#shipcfd-app .app-header button.quiet:hover:enabled{background:transparent;color:#8db8de}
+#shipcfd-app .app-header a:hover{color:#8db8de}
+#shipcfd-app .app-header :focus-visible{outline-color:#9cc8ff}
+#shipcfd-app .app-header .feedback{background:transparent;color:#fff;border:1px solid #7393a6;font-size:13px;font-weight:400;line-height:1.4;padding:8px 12px;border-radius:5px;text-decoration:none;white-space:nowrap}
+#shipcfd-app .app-header .feedback:hover{background:#26495f;color:#fff;text-decoration:underline}
+#shipcfd-app .mode-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 26px;background:var(--soft);font-size:12px;border-bottom:1px solid var(--line)}
+#shipcfd-app .mode-strip strong{font-weight:600;color:var(--blue)}
+#shipcfd-app .status-dot{width:6px;height:6px;background:var(--blue);border-radius:50%}
+#shipcfd-app .app-layout{display:grid;grid-template-columns:160px minmax(0,1fr)}
+#shipcfd-app aside{background:var(--ground);padding:29px 14px;border-right:1px solid var(--line)}
+#shipcfd-app .nav-title{font-size:11px;letter-spacing:1.7px;color:var(--muted);padding:0 13px 14px}
+#shipcfd-app nav{display:grid;gap:5px}
+#shipcfd-app nav button{text-align:left;border:0;background:transparent;border-radius:5px;color:var(--muted);padding:11px 13px;white-space:nowrap}
+#shipcfd-app nav button span{font-size:11px;margin-right:13px;font-variant-numeric:tabular-nums;opacity:.65}
+#shipcfd-app nav button[aria-current]{background:var(--paper);color:var(--blue);box-shadow:0 1px 4px #00000009;font-weight:600}
+#shipcfd-app .sidebar-note{border-top:1px solid var(--line);margin:34px 12px 0;padding-top:19px;font-size:11px;line-height:1.9;color:var(--muted)}
+#shipcfd-app .sidebar-note strong{font-weight:500;color:var(--ink)}
+#shipcfd-app main{padding:29px 30px 22px;min-width:0}
+#shipcfd-app .section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:23px}
+#shipcfd-app .eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.8px;font-weight:600;margin-bottom:5px}
+#shipcfd-app h1{font-size:25px;font-weight:550;letter-spacing:-.7px;line-height:1.25;margin:0 0 7px}
+#shipcfd-app p{margin:5px 0 0;color:var(--muted);font-size:13px}
+#shipcfd-app h2{font-size:14px;font-weight:600;margin:0 0 20px}
+#shipcfd-app .tag{border:1px solid var(--line);border-radius:4px;padding:3px 7px;white-space:nowrap;background:var(--paper)}
+#shipcfd-app .required{font-size:11px;border:none;background:var(--soft);color:var(--blue);padding:2px 5px;margin-left:7px}
+#shipcfd-app .geometry-layout{display:grid;grid-template-columns:minmax(235px,.85fr) minmax(0,1.15fr);gap:20px}
+#shipcfd-app .two-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+#shipcfd-app .input-panel{border:1px solid var(--line);border-radius:6px;padding:21px;min-width:0;background:var(--paper)}
+#shipcfd-app label{display:block;font-size:12px;font-weight:500;margin:17px 0 0}
+#shipcfd-app .file-label{margin:0 0 8px}
+#shipcfd-app input,#shipcfd-app select,#shipcfd-app textarea{font:inherit;color:var(--ink);width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;padding:8px 9px;margin-top:7px;background:var(--paper)}
+#shipcfd-app select:disabled{color:var(--muted);background:var(--ground);cursor:not-allowed}
+/* Values the app sets (automatic MPI count, calculated water properties) are shown greyed and cannot be edited. */
+#shipcfd-app input[readonly],#shipcfd-app input:disabled:not([type=checkbox]):not([type=radio]){color:var(--muted);background:var(--ground);cursor:not-allowed}
+#shipcfd-app input[type=file]{font-size:11px;margin:0;padding:7px}
+#shipcfd-app input::file-selector-button{border:0;border-radius:3px;background:var(--soft);color:var(--blue);padding:5px 7px;margin-right:8px}
+#shipcfd-app textarea{resize:vertical;min-height:72px}
+#shipcfd-app .field-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#shipcfd-app .file-info{display:grid;gap:4px;margin:15px 0 7px;font-size:12px}
+#shipcfd-app .file-info strong{font-weight:550}
+#shipcfd-app .file-info span{font-size:11px;color:var(--muted)}
+#shipcfd-app button{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:9px 13px;background:var(--paper);color:var(--ink);cursor:pointer;max-width:100%}
+#shipcfd-app button:hover:enabled{background:var(--soft)}
+#shipcfd-app button.primary{background:var(--button);color:var(--button-ink);border-color:var(--button);padding:10px 17px;font-weight:500}
+#shipcfd-app button.primary:hover:enabled{background:var(--button);filter:brightness(.94)}
+#shipcfd-app button:disabled{opacity:.5;cursor:not-allowed}
+#shipcfd-app button.quiet{padding:0;background:transparent;border:0;color:var(--blue);font-size:11px}
+#shipcfd-app :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#shipcfd-app .hint{font-size:11px;line-height:1.6;margin-top:13px}
+#shipcfd-app .field{min-width:0;margin-top:17px}
+#shipcfd-app .field>label{margin:0}
+#shipcfd-app .field .field-help{margin:4px 0 0;font-size:12px;line-height:1.5}
+/* The case name is the first input: a highlighted band above the hull input, one line high. */
+#shipcfd-app .case-name-field{display:grid;grid-template-columns:auto minmax(12rem,24rem) minmax(0,1fr);align-items:center;gap:4px 14px;margin:0 0 12px;padding:6px 14px;border:1px solid var(--blue);border-left-width:4px;border-radius:6px;background:var(--soft)}
+#shipcfd-app .case-name-field>label{margin:0;font-size:14px;font-weight:600;white-space:nowrap}
+#shipcfd-app .case-name-field input{width:100%;margin:0;padding:5px 9px;font-weight:600}
+#shipcfd-app .case-name-field .hint{margin:0;font-size:12px;line-height:1.5;color:var(--ink)}
+@media(max-width:900px){#shipcfd-app .case-name-field{grid-template-columns:minmax(0,1fr)}#shipcfd-app .case-name-field>label{white-space:normal}}
+#shipcfd-app .field-pair>.field{display:grid;grid-template-rows:auto 1fr auto}
+#shipcfd-app .unit{font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+#shipcfd-app .geometry-panel{min-width:0;background:var(--ground);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#shipcfd-app .viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
+#shipcfd-app .viewer-toolbar>div{display:flex;gap:3px}
+#shipcfd-app button.view-button{font-size:11px;padding:4px 7px;background:transparent;border-color:transparent}
+#shipcfd-app button.view-button[aria-pressed=true]{background:var(--paper);border-color:var(--line);color:var(--blue)}
+#shipcfd-app canvas{display:block;width:100%;height:280px;touch-action:pan-y;cursor:grab}
+#shipcfd-app .viewer-caption{padding:0 15px 13px;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+#shipcfd-app .dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:13px 16px;border-top:1px solid var(--line);background:var(--paper)}
+#shipcfd-app dt{font-size:11px;color:var(--muted)}
+#shipcfd-app dd{font-size:17px;margin:3px 0 0;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+#shipcfd-app .hull-checks{display:grid;gap:8px;padding:8px 14px 10px;border-top:1px solid var(--line);background:var(--paper)}
+#shipcfd-app .footer-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+#shipcfd-app button.link-button{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-size:inherit}
+#shipcfd-app button.link-button:hover:enabled{background:none}
+#shipcfd-app .section-footer{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:17px}
+#shipcfd-app .section-footer>span{font-size:11px;color:var(--muted)}
+#shipcfd-app .section-footer button{flex-shrink:0}
+#shipcfd-app .table-wrap{max-width:100%;overflow-x:auto}
+#shipcfd-app table{border-collapse:collapse;width:100%;font-size:12px;text-align:left;font-variant-numeric:tabular-nums}
+#shipcfd-app caption{text-align:left;color:var(--muted);font-size:11px;padding:14px 0 7px}
+#shipcfd-app td,#shipcfd-app th{padding:11px 9px;border-bottom:1px solid var(--line)}
+#shipcfd-app th{font-size:11px;font-weight:500;color:var(--muted)}
+#shipcfd-app .stage-list{list-style:none;padding:0;counter-reset:stage;margin:0}
+#shipcfd-app .stage-list li{counter-increment:stage;position:relative;padding:0 0 21px 30px}
+#shipcfd-app .stage-list li:before{content:counter(stage);position:absolute;left:0;top:0;color:var(--blue);font-size:11px;background:var(--soft);border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px}
+#shipcfd-app .stage-list strong{font-size:12px;font-weight:500;display:block}
+#shipcfd-app .stage-list span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+#shipcfd-app .availability{padding:17px;background:var(--warm);border-radius:5px;margin-top:24px}
+#shipcfd-app .availability strong{font-size:12px;font-weight:550}
+#shipcfd-app .availability p{font-size:11px;line-height:1.6}
+#shipcfd-app .input-panel .availability{margin-top:0}
+#shipcfd-app .button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+#shipcfd-app details{margin-top:20px;font-size:12px}
+#shipcfd-app summary{cursor:pointer;color:var(--blue)}
+#shipcfd-app pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ground);border:1px solid var(--line);padding:15px;max-height:300px;overflow:auto}
+#shipcfd-app .empty-result{text-align:center;padding:37px 20px 38px;border:1px solid var(--line);border-radius:6px;background:var(--ground)}
+#shipcfd-app .empty-mark{font-size:30px;color:var(--muted);margin-bottom:17px}
+#shipcfd-app .empty-result h2{margin-bottom:10px}
+#shipcfd-app .result-fields{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:25px;font-size:11px;color:var(--muted)}
+#shipcfd-app .app-footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:12px;line-height:1.7;color:var(--muted);padding:20px 24px;border-top:1px solid var(--line);background:var(--ground)}
+#shipcfd-app .app-footer p{margin:0;font-size:12px}
+#shipcfd-app .app-footer a{color:var(--blue);text-underline-offset:3px}
+#shipcfd-app .app-footer .licence{flex-basis:100%;order:3}#shipcfd-app .app-footer .licence summary{cursor:pointer;color:var(--blue)}#shipcfd-app .app-footer .licence pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:6px 0 0}
+#shipcfd-app .scope-note{margin:0 0 24px;padding:9px 13px;border-left:4px solid light-dark(#b77b1f,#e0b56c);background:var(--paper);color:var(--ink);font-size:13px;line-height:1.6;max-width:none}
+#shipcfd-app .notice{background:var(--soft);color:var(--ink);padding:12px 15px;border-radius:4px;margin-bottom:20px;font-size:12px}
+#shipcfd-app .notice.error{background:var(--warm)}
+@media(max-width:850px){#shipcfd-app .app-layout{grid-template-columns:130px minmax(0,1fr)}#shipcfd-app main{padding:25px 20px}#shipcfd-app aside{padding-left:8px;padding-right:8px}#shipcfd-app .geometry-layout,#shipcfd-app .two-columns{grid-template-columns:minmax(0,1fr)}#shipcfd-app canvas{height:260px}#shipcfd-app .input-panel{padding:18px}#shipcfd-app .section-footer{flex-wrap:wrap}}
+@media(max-width:540px){#shipcfd-app .app-header{padding:15px 16px}#shipcfd-app .brand{font-size:18px}#shipcfd-app .app-name{display:block;margin:2px 0 0;padding:0;border:0;font-size:12px}#shipcfd-app .version{font-size:11px;max-width:90px;text-align:right}#shipcfd-app .mode-strip{padding:9px 16px;gap:7px}#shipcfd-app .mode-strip #mode-detail{flex-basis:100%;padding-left:13px}#shipcfd-app .app-layout{display:block}#shipcfd-app aside{padding:9px;border-right:0;border-bottom:1px solid var(--line)}#shipcfd-app .nav-title,#shipcfd-app .sidebar-note{display:none}#shipcfd-app nav{display:flex;gap:2px}#shipcfd-app nav button{font-size:11px;padding:10px 5px;flex:1;text-align:center}#shipcfd-app nav button span{display:none}#shipcfd-app main{padding:24px 16px}#shipcfd-app h1{font-size:23px}#shipcfd-app .app-footer{padding:12px 16px}#shipcfd-app .viewer-caption{font-size:11px}#shipcfd-app .field-pair{gap:10px}#shipcfd-app input,#shipcfd-app select,#shipcfd-app textarea{font-size:16px}#shipcfd-app .section-heading{gap:8px}#shipcfd-app .section-heading>.tag{font-size:11px}#shipcfd-app dd{font-size:16px}}
+@media(pointer:coarse){#shipcfd-app button{min-height:44px}#shipcfd-app input,#shipcfd-app select{min-height:44px}}
+#panel-run th:first-child, #panel-run th:nth-child(2), #panel-run td:first-child, #panel-run td:nth-child(2) { white-space: nowrap; }
+#shipcfd-app .plot{display:block;width:100%;height:280px;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:14px}
+#shipcfd-app .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}
+#shipcfd-app .result-grid>div{border:1px solid var(--line);padding:12px;border-radius:4px}
+#shipcfd-app .result-grid dd{font-size:18px;letter-spacing:0}
+#shipcfd-app .check-label{display:flex;align-items:center;gap:10px;font-size:12px}
+#shipcfd-app .check-label input{width:18px;min-height:18px;flex-shrink:0}
+#shipcfd-app #panel-results select{max-width:100%}
+#shipcfd-app .numeric-table td:not(:last-child),#shipcfd-app .numeric-table th{white-space:nowrap}
+#shipcfd-app .numeric-table{min-width:540px}
+#shipcfd-app .numeric-table td:last-child{white-space:nowrap}
+#shipcfd-app #resolved-panel{margin-top:24px}
+@media(max-width:540px){#shipcfd-app #panel-results>.input-panel>.field-pair{grid-template-columns:minmax(0,1fr)}}
+
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+#shipcfd-app .surface-viewer{margin-top:20px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#shipcfd-app .loaded-view{margin:0;padding:10px 15px;background:var(--soft);border-bottom:1px solid var(--line);font:inherit;color:var(--ink)}
+#shipcfd-app .loaded-view strong{font-family:inherit;font-weight:700}
+#shipcfd-app .viewer-note{margin:0;padding:10px 15px;border-bottom:1px solid var(--line);background:var(--paper)}
+#shipcfd-app .viewer-note:empty{display:none}
+#shipcfd-app #view-canvas{display:block;width:100%;height:440px;background:#f0f5fa;touch-action:none;cursor:grab}
+#shipcfd-app #hull-view,#shipcfd-app #condition-view{touch-action:none;cursor:grab}
+#shipcfd-app canvas:active{cursor:grabbing}
+#shipcfd-app canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#shipcfd-app .viewer-toolbar{flex-wrap:wrap;gap:8px}
+#shipcfd-app .viewer-toolbar>div{display:flex;gap:5px;flex-wrap:wrap}
+#shipcfd-app .field-legend{display:flex;gap:12px;align-items:center;padding:10px 16px;font-size:12px;flex-wrap:wrap}
+#shipcfd-app .field-legend[hidden]{display:none}
+#shipcfd-app .surface-image{position:relative;isolation:isolate}
+#shipcfd-app .surface-image .field-legend{position:absolute;z-index:2;top:12px;right:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:160px;padding:10px 12px;background:transparent;border:0;color:#162d45;text-shadow:0 0 2px #fff,0 0 3px #fff;pointer-events:none;line-height:1.3}
+#shipcfd-app .surface-image .field-legend[hidden]{display:none}
+#shipcfd-app .field-legend[data-position="top-left"]{right:auto;left:12px}
+#shipcfd-app .field-legend[data-position="bottom-left"]{top:auto;right:auto;bottom:12px;left:12px}
+#shipcfd-app .field-legend[data-position="bottom-right"]{top:auto;bottom:12px}
+#shipcfd-app .colour-scale-grid{display:flex;gap:8px;align-items:stretch}
+#shipcfd-app .field-legend .colour-scale{width:15px;min-width:15px;max-width:15px;flex:none;height:130px;border:1px solid #8a99aa;display:block;background:linear-gradient(to top,#1f3bad,#14b3d1,#f5db3b,#c71f1f)}
+#shipcfd-app .colour-scale-ticks{display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+#shipcfd-app .plot-frame{position:relative;min-width:0}
+#shipcfd-app .plot-series.plot-legend{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0;max-width:calc(100% - 105px);padding:5px 8px;border:1px solid #c6d1dd;border-radius:3px;background:rgba(255,255,255,.94);color:#18334d;line-height:1.35}
+#shipcfd-app .plot-series.plot-legend[hidden]{display:none}
+#shipcfd-app .plot-legend .plot-legend-entry{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;margin:0;padding:2px 0;border:0;border-radius:0;background:none;color:inherit;font:12px system-ui;white-space:nowrap;text-align:left;line-height:1.35}
+#shipcfd-app .plot-legend button:hover{background:#e5eef8}
+#shipcfd-app .plot-legend-entry[data-hidden="true"]{opacity:.45;text-decoration:line-through}
+#shipcfd-app .plot-legend svg{width:30px;height:12px;flex:none}
+#shipcfd-app .plot-legend sub{font-size:.8em;line-height:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #shipcfd-app .plot-series.plot-legend{background:rgba(23,38,55,.95);border-color:#536b83;color:#e3edf7}:root:not([data-theme="light"]) #shipcfd-app .plot-legend button:hover{background:#314a64}}
+:root[data-theme="dark"] #shipcfd-app .plot-series.plot-legend{background:rgba(23,38,55,.95);border-color:#536b83;color:#e3edf7}:root[data-theme="dark"] #shipcfd-app .plot-legend button:hover{background:#314a64}
+#shipcfd-app .colour-scale{height:13px;min-width:100px;flex:1;max-width:260px;background:linear-gradient(to right,#1f3bad,#14b3d1,#f5db3b,#c71f1f)}
+#shipcfd-app .viewer-caption .check-label{margin:0;flex-direction:row}
+@media(max-width:540px){#shipcfd-app #view-canvas{height:320px}#shipcfd-app nav{flex-wrap:wrap}#shipcfd-app nav button{min-width:28%}}
+@media(max-width:600px){.app-header{gap:12px;flex-wrap:wrap}.header-actions{justify-content:flex-start}}
+
+#shipcfd-app td .hint{display:block;max-width:420px;white-space:normal}
+
+/* Case-centred desktop layout, also usable on narrow screens. */
+#shipcfd-app{--danger:light-dark(#a72627,#ffb4b2);--danger-bg:light-dark(#fff1f0,#3b2429);--success:light-dark(#176650,#94d6be);--success-bg:light-dark(#eef8f3,#19382d)}
+#shipcfd-app .app-layout{display:block}
+#shipcfd-app .top-nav{--menu:light-dark(#e3ecf2,#1b3546);--menu-ink:light-dark(#112c3c,#e2ebf0);--menu-hover:light-dark(#d2e0e9,#24465b);--menu-mark:light-dark(#3576aa,#8db8de);display:flex;flex-wrap:wrap;gap:3px;padding:4px 24px 0;background:var(--menu);border-bottom:1px solid var(--line)}
+#shipcfd-app .top-nav button{padding:11px 15px;font-size:13px;font-weight:600;min-height:46px;min-width:0;flex:0 1 auto;border-bottom:3px solid transparent;border-radius:0;color:var(--menu-ink)}
+#shipcfd-app .top-nav button[aria-current]{background:transparent;color:var(--menu-ink);border-bottom-color:var(--menu-mark);box-shadow:none}
+#shipcfd-app .top-nav button:hover:enabled{background:var(--menu-hover);color:var(--menu-ink)}
+#shipcfd-app .top-nav button:focus-visible{outline-color:var(--menu-mark);outline-offset:-3px}
+/* The page's content is a centred column of at most 1280 px beside the contents panel, as in the browser tools; 48 px is its padding below. */
+#shipcfd-app main{max-width:1328px;margin:0 auto;padding:30px 32px}
+#shipcfd-app h3{font-size:13px;margin:20px 0 10px}
+#shipcfd-app .case-group{padding:18px;border:1px solid var(--line);border-radius:7px;margin:18px 0;background:var(--paper)}
+#shipcfd-app .recent-group{background:var(--soft);border-color:light-dark(#aac8e8,#456887)}
+#shipcfd-app .group-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#shipcfd-app .group-heading h2{margin:0;font-size:16px}
+#shipcfd-app .group-heading .button-row{margin:0}
+#shipcfd-app .case-table{min-width:650px}
+#shipcfd-app .case-table td{vertical-align:middle;padding:9px 10px}
+#shipcfd-app .case-table .case-name{padding:0;border:0;color:var(--blue);background:transparent;font-weight:600;white-space:normal;text-align:left;min-height:26px}
+#shipcfd-app .case-table .selected-case{background:var(--paper);box-shadow:inset 3px 0 var(--blue)}
+#shipcfd-app .case-actions{min-width:190px;max-width:290px}
+#shipcfd-app .case-actions .hint{margin:7px 0 0}
+#shipcfd-app .case-workspace{margin-top:28px;padding:23px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+#shipcfd-app .case-tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-top:20px}
+#shipcfd-app .case-tabs button{border:0;border-radius:0;padding:12px 24px;border-bottom:3px solid transparent}
+#shipcfd-app .case-tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);background:var(--soft);font-weight:600}
+#shipcfd-app .stage-info{margin-top:16px}
+#shipcfd-app .diagnostic-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+#shipcfd-app .diagnostic{padding:12px 14px;border-left:3px solid var(--line);border-radius:3px;background:var(--ground);font-size:12px}
+#shipcfd-app .diagnostic>strong{display:block;font-size:12px}
+#shipcfd-app .diagnostic p strong{font-weight:650}
+#shipcfd-app .diagnostic p{font-size:12px;line-height:1.65;white-space:pre-line}
+#shipcfd-app .diagnostic.error{border-color:var(--danger);background:var(--danger-bg)}
+#shipcfd-app .diagnostic.error>strong{color:var(--danger)}
+#shipcfd-app .diagnostic.warning{border-color:light-dark(#a96912,#e8b269);background:var(--warm)}
+#shipcfd-app .diagnostic.success{border-color:var(--success);background:var(--success-bg)}
+#shipcfd-app .diagnostic.success>strong{color:var(--success)}
+#shipcfd-app .diagnostic.progress{border-color:var(--blue);background:var(--soft)}
+#shipcfd-app .wall-warning{background:var(--danger-bg);border-color:var(--danger)}
+#shipcfd-app .wall-warning strong{color:var(--danger)}
+#shipcfd-app .runtime-status{padding:12px 16px;margin-top:16px;background:var(--ground)}
+#shipcfd-app #solver-dialog{width:min(620px,calc(100% - 30px));max-height:calc(100% - 40px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:26px;color:var(--ink);background:var(--paper);box-shadow:0 18px 80px #0004}
+#shipcfd-app #solver-dialog::backdrop{background:#0e213366}
+#shipcfd-app #solver-status{margin-top:18px;padding:12px;background:var(--soft);font-size:12px;color:var(--ink)}
+#shipcfd-app .knowledge-caution{padding:17px;background:var(--warm);border-left:3px solid light-dark(#a96912,#e8b269);margin:20px 0}
+#shipcfd-app .input-panel a{color:var(--blue)}
+@media(max-width:600px){#shipcfd-app main{padding:23px 15px}#shipcfd-app .top-nav{padding:7px 10px;gap:1px}#shipcfd-app .top-nav button{padding:10px;font-size:12px}#shipcfd-app .case-workspace,#shipcfd-app .case-group{padding:14px}#shipcfd-app #solver-dialog{padding:18px}#shipcfd-app .group-heading{gap:10px}}
+
+
+/* Keep numbers readable and let small screens scroll complete comparison tables. */
+#shipcfd-app .table-wrap>table{min-width:520px}
+#shipcfd-app .table-wrap th:first-child,#shipcfd-app .table-wrap td:first-child{word-break:normal;overflow-wrap:normal;min-width:95px}
+#shipcfd-app .result-grid dd{overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+#shipcfd-app .coefficient-ci{display:block;white-space:nowrap;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.5}
+/* Domain drawings side by side on a wide page; one above the other when narrow. */
+#shipcfd-app .domain-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){#shipcfd-app .domain-pair{grid-template-columns:minmax(0,1fr)}}
+
+#shipcfd-app #resource-warning{margin:12px 0 0;line-height:1.55}
+
+@media(max-width:600px){#shipcfd-app .app-header{padding:12px 16px}#shipcfd-app .brand-group{gap:12px}#shipcfd-app .logo-svg{width:134px;height:28px}#shipcfd-app .app-name{margin:0;padding-left:12px;border-left:1px solid #547083;font-size:16px;line-height:1.25}#shipcfd-app .header-actions{justify-content:flex-start}}
+
+/* Compact shared chrome; retain content, focus indicators and touch targets. */
+#shipcfd-app .app-header{min-height:46px;padding:6px 20px;gap:6px 16px}
+#shipcfd-app .brand-group{gap:12px}
+#shipcfd-app .logo-svg{width:132px;height:30px}
+#shipcfd-app .app-name{padding-left:12px;font-size:18px;line-height:1.2}
+#shipcfd-app .header-actions{gap:8px 12px}
+#shipcfd-app .app-header button.quiet{padding:4px 0;min-height:32px}
+#shipcfd-app .app-header .version{font-size:10px;line-height:1.35}
+#shipcfd-app .mode-strip{padding:4px 20px;gap:7px;font-size:11px;line-height:1.4}
+#shipcfd-app .top-nav{padding:3px 20px;gap:2px}
+#shipcfd-app .top-nav button{min-height:32px;padding:4px 10px;line-height:1.35}
+#shipcfd-app main{padding:18px 24px}
+#shipcfd-app .scope-note{padding:8px 12px;margin-bottom:14px;line-height:1.5}
+#shipcfd-app .section-heading{margin-bottom:16px}
+#shipcfd-app .app-footer{padding:6px 20px;font-size:11.5px;line-height:1.45;gap:4px 16px}
+#shipcfd-app .app-footer p{font-size:inherit;line-height:inherit}
+#shipcfd-app .condition-review{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:0 0 22px;align-items:start}
+#shipcfd-app #condition-view{height:350px}
+#shipcfd-app .result-grid dt{font-size:13px;line-height:1.45}
+#shipcfd-app .result-grid dd{font-size:20px;line-height:1.35;margin-top:7px}
+#shipcfd-app summary{font-size:14px;font-weight:500;line-height:1.5}
+#shipcfd-app .stage-info .diagnostic>strong{font-size:14px}
+#shipcfd-app .stage-info .diagnostic p{font-size:13px}
+#shipcfd-app #job-summary,#shipcfd-app #solve-job-summary{font-size:12px;line-height:1.6;max-height:420px}
+#shipcfd-app .solver-mode{border:1px solid var(--line);border-radius:5px;padding:12px 15px;margin:18px 0}
+#shipcfd-app .solver-mode legend{font-size:14px;font-weight:600;padding:0 5px}
+#shipcfd-app .solver-mode .check-label{margin:7px 0 0;font-size:13px}
+#shipcfd-app .surfaces-choice{margin:16px 0 0;font-size:13px}
+#shipcfd-app .surfaces-choice+.hint{margin:4px 0 0 30px}
+#shipcfd-app .solver-mode .hint{margin:4px 0 12px 28px;font-size:12px}
+#shipcfd-app .solver-mode input{margin:0;accent-color:var(--blue)}
+#shipcfd-app .case-actions button{margin:0 5px 5px 0}
+#shipcfd-app .continuation-panel{margin-top:23px;padding:22px;border:2px solid light-dark(#90b5da,#537da5);border-radius:7px;background:var(--soft);scroll-margin-top:18px}
+#shipcfd-app .continuation-panel>h3{font-size:19px;margin:7px 0 10px;line-height:1.35}
+#shipcfd-app .continuation-panel>p{font-size:13px;line-height:1.6}
+#shipcfd-app .continuation-panel .diagnostic{margin:15px 0;background:var(--paper)}
+#shipcfd-app .continuation-panel .diagnostic>strong{font-size:14px}
+#shipcfd-app .continuation-panel .diagnostic p{margin-bottom:0}
+#shipcfd-app .continuation-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#shipcfd-app .continuation-times>div{padding:13px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+#shipcfd-app .continuation-times dt{font-size:12px;line-height:1.4}
+#shipcfd-app .continuation-times dd{font-size:19px;line-height:1.35;margin:7px 0 0;letter-spacing:0;overflow-wrap:anywhere}
+#shipcfd-app .continuation-times>div:last-child{border-color:var(--blue)}
+#shipcfd-app .continuation-fields{margin-top:22px}
+#shipcfd-app .continuation-calculation{font-weight:600;font-variant-numeric:tabular-nums}
+#shipcfd-app .continuation-feedback{padding:12px 14px;border-left:3px solid var(--blue);background:var(--paper);white-space:pre-line}
+#shipcfd-app .continuation-feedback.error{border-color:var(--danger);background:var(--danger-bg)}
+#shipcfd-app .continuation-panel .continuation-preservation{font-size:12px;margin-bottom:0}
+#shipcfd-app #continuation-partial-list{overflow-wrap:anywhere;line-height:1.6}
+@media(max-width:600px){#shipcfd-app .continuation-panel{padding:15px}#shipcfd-app .continuation-times{grid-template-columns:minmax(0,1fr);gap:8px}#shipcfd-app .continuation-times>div{display:flex;align-items:center;justify-content:space-between;gap:12px}#shipcfd-app .continuation-times dd{margin:0;text-align:right;font-size:17px}}
+#shipcfd-app button.danger-button{color:var(--danger);border-color:var(--danger)}
+#shipcfd-app button.danger-button:hover:enabled{background:var(--danger-bg)}
+#shipcfd-app #action-dialog{width:min(570px,calc(100% - 30px));max-height:calc(100% - 40px);overflow:auto;border:1px solid var(--line);border-radius:9px;padding:25px;color:var(--ink);background:var(--paper);box-shadow:0 18px 80px #0004}
+#shipcfd-app #action-dialog::backdrop{background:#0e213366}
+#shipcfd-app #action-heading{font-size:19px;line-height:1.35;margin-bottom:13px}
+#shipcfd-app #action-detail{font-size:14px;line-height:1.6;color:var(--ink)}
+#shipcfd-app #action-keep{font-weight:600;border-width:2px}
+@media(max-width:850px){#shipcfd-app .condition-review{grid-template-columns:minmax(0,1fr)}#shipcfd-app #condition-view{height:300px}}
+@media(max-width:540px){#shipcfd-app .field-pair{grid-template-columns:minmax(0,1fr)}#shipcfd-app .app-header .feedback{font-size:12px;padding:6px 10px}#shipcfd-app .hydrostatics-panel .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#shipcfd-app .viewer-caption{flex-wrap:wrap}#shipcfd-app .top-nav button{min-height:40px;min-width:0;flex:0 1 auto;text-align:left}#shipcfd-app #action-dialog{padding:18px}#shipcfd-app .section-footer button{flex-shrink:1}#shipcfd-app .case-workspace>.group-heading .button-row{width:100%}}
+@media(max-width:600px){
+ #shipcfd-app .app-header{padding:5px 12px;gap:5px 12px}
+ #shipcfd-app .brand-group{gap:9px}
+ #shipcfd-app .logo-svg{width:94px;height:25px}
+ #shipcfd-app .app-name{padding-left:9px;font-size:14px;line-height:1.2}
+ #shipcfd-app .header-actions{gap:6px 10px}
+ #shipcfd-app .mode-strip{padding:4px 12px;gap:5px}
+ #shipcfd-app .top-nav{padding:3px 10px;gap:2px}
+ #shipcfd-app .top-nav button{padding:4px 8px;font-size:12px}
+ #shipcfd-app main{padding:16px 12px}
+ #shipcfd-app .app-footer{padding:5px 12px;font-size:11px}
+}
+@media(pointer:coarse){
+ #shipcfd-app .top-nav button,
+ #shipcfd-app .app-header button.quiet{min-height:44px}
+}
+
+/* Stage actions stay with the stage; folder paths appear only when opening fails. */
+#shipcfd-app .heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#shipcfd-app .section-heading>button{flex-shrink:0}
+#shipcfd-app .saved-solver-target{font-size:13px;font-weight:600;line-height:1.6;color:var(--ink);margin:7px 0 0}
+#shipcfd-app #continuation-dialog,#shipcfd-app #folder-dialog,#shipcfd-app #navigation-dialog{width:min(660px,calc(100% - 30px));max-height:calc(100% - 40px);overflow:auto;border:1px solid var(--line);border-radius:9px;padding:22px;color:var(--ink);background:var(--paper);box-shadow:0 18px 80px #0004}
+#shipcfd-app #folder-dialog{width:min(560px,calc(100% - 30px))}
+#shipcfd-app #continuation-dialog::backdrop,#shipcfd-app #folder-dialog::backdrop,#shipcfd-app #navigation-dialog::backdrop{background:#0e213366}
+#shipcfd-app #continuation-dialog .continuation-panel{margin:0;padding:0;border:0;background:none}
+#shipcfd-app #continuation-dialog .continuation-panel>p{font-size:13px;line-height:1.5;margin:9px 0}
+#shipcfd-app #continuation-dialog .diagnostic{margin:12px 0;padding:10px 12px;background:var(--soft)}
+#shipcfd-app #continuation-dialog .continuation-times{gap:8px;margin:12px 0}
+#shipcfd-app #continuation-dialog .continuation-times>div{padding:9px}
+#shipcfd-app #continuation-dialog .continuation-times dd{font-size:17px;margin-top:4px}
+#shipcfd-app #continuation-dialog .continuation-fields{margin-top:12px}
+#shipcfd-app #continuation-dialog .field-help{margin-bottom:6px}
+#shipcfd-app #folder-path{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;overflow-wrap:anywhere;min-height:72px;white-space:pre-wrap}
+#shipcfd-app #folder-copy-status:empty{display:none}
+@media(max-width:600px){#shipcfd-app .section-heading{flex-wrap:wrap}#shipcfd-app .heading-actions{justify-content:flex-start}#shipcfd-app #continuation-dialog,#shipcfd-app #folder-dialog,#shipcfd-app #navigation-dialog{padding:17px}#shipcfd-app #continuation-dialog .continuation-times dd{margin-top:0}}
+/* Keep the pinned menu compact on small windows; all tabs remain reachable. */
+.shipcfd-document #shipcfd-app .log-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+#shipcfd-app .failure-help{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:var(--paper)}
+#shipcfd-app .failure-help h3{margin:0 0 6px}
+#shipcfd-app .failure-help p{margin:6px 0}
+#shipcfd-app .failure-help li{margin-bottom:7px}
+#shipcfd-app .failure-message{margin:8px 0;padding:8px 10px;border-radius:6px;background:var(--ground);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#shipcfd-app .failure-memory{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0}
+#shipcfd-app .failure-memory div{padding:6px;border-bottom:1px solid var(--line)}
+#shipcfd-app .failure-memory dt{font-size:12px;color:var(--muted)}
+#shipcfd-app .failure-memory dd{margin:3px 0 0;font-weight:600}
+@media(max-width:600px){#shipcfd-app .top-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}#shipcfd-app .top-nav button{flex:0 0 auto}}
+
+#shipcfd-app .plot-controls{margin:8px 0 22px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+#shipcfd-app .plot-actions,#shipcfd-app .plot-series{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+#shipcfd-app .plot-controls .hint{margin:8px 0;font-size:12px}
+#shipcfd-app .plot-series label{display:flex;align-items:center;gap:6px;padding-bottom:3px;margin:0}
+#shipcfd-app .plot-axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:end;gap:10px;margin:12px 0}
+#shipcfd-app .plot-axes label{margin:0;font-size:12px}
+#shipcfd-app .plot-axes input{min-width:0}
+#shipcfd-app .plot-controls summary{font-size:13px}
+
+#shipcfd-app #panel-help code{white-space:normal;overflow-wrap:anywhere}
+
+#shipcfd-app .solver-monitors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#shipcfd-app .solver-monitors>div{min-width:0}
+@media(max-width:1100px){#shipcfd-app .solver-monitors{grid-template-columns:minmax(0,1fr)}}
+
+/* The page frame shared by the OpenNAOE tools. Theme: the system's scheme, or the one chosen with the Dark
+   theme switch (data-theme on the root, set by frame.js); the colours are the light-dark() pairs above. */
+:root[data-theme="light"],:root[data-theme="light"] body.shipcfd-document,:root[data-theme="light"] #shipcfd-app{color-scheme:light}
+:root[data-theme="dark"],:root[data-theme="dark"] body.shipcfd-document,:root[data-theme="dark"] #shipcfd-app{color-scheme:dark}
+#shipcfd-app .visually-hidden,#shipcfd-app .theme-label.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* The Contents button at the left end of the menu and the Dark theme switch at its right end; on a narrow window the
+   menu scrolls sideways between them. The switch's knob stands at the right when the dark theme is on. */
+#shipcfd-app .top-nav .contents-toggle{position:sticky;left:0;z-index:1;display:inline-grid;place-items:center;flex:none;align-self:center;width:36px;height:32px;min-height:0;margin:0 8px 0 0;padding:0;border:1px solid var(--menu-ink);border-radius:6px;background:var(--menu);color:var(--menu-ink)}
+#shipcfd-app .top-nav .contents-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+#shipcfd-app .top-nav .contents-toggle[aria-expanded="true"],#shipcfd-app .top-nav .contents-toggle:hover:enabled{background:var(--menu-hover)}
+#shipcfd-app .top-nav .theme-switch{position:sticky;right:0;z-index:1;display:inline-flex;align-items:center;gap:8px;flex:none;margin-left:auto;padding:4px 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:var(--menu);color:var(--menu-ink);font-size:13px;font-weight:600}
+#shipcfd-app .top-nav .theme-switch:hover:enabled{background:var(--menu-hover)}
+#shipcfd-app .theme-switch svg{display:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round}
+#shipcfd-app .theme-switch .track{position:relative;width:32px;height:18px;border:1.5px solid currentColor;border-radius:9px;flex:none}
+#shipcfd-app .theme-switch .track::after{content:"";position:absolute;top:2.5px;left:2.5px;width:10px;height:10px;border-radius:50%;background:currentColor;transition:left .15s}
+#shipcfd-app .theme-switch[aria-pressed="true"] .track{background:var(--menu-mark);border-color:var(--menu-mark)}
+#shipcfd-app .theme-switch[aria-pressed="true"] .track::after{left:16.5px;background:var(--menu)}
+@media(max-width:719.98px){#shipcfd-app .top-nav .theme-switch{gap:6px;padding:4px 6px 4px 8px}#shipcfd-app .theme-switch svg{display:block}#shipcfd-app .theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media(pointer:coarse){#shipcfd-app .top-nav .contents-toggle{width:44px;height:44px}#shipcfd-app .top-nav .theme-switch{min-height:44px}}
+/* The contents panel: from 720 px beside the page under the menu, its width set by the reader; below
+   720 px a drawer over the page. Hidden, it leaves the page the whole width. */
+#shipcfd-app{--contents-w:250px}
+#shipcfd-app .contents-panel{display:block;position:fixed;top:var(--app-chrome-bottom,var(--app-chrome-height,100px));bottom:0;left:0;z-index:25;width:var(--contents-w);overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 28px;background:var(--ground);border-right:1px solid var(--line);font-size:13px}
+#shipcfd-app .contents-panel :focus-visible{outline-offset:-2px}
+#shipcfd-app .contents-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin:0 0 6px}
+#shipcfd-app .contents-head h2{margin:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+#shipcfd-app .contents-tools{display:flex;align-items:center;gap:4px;margin-left:auto}
+#shipcfd-app .contents-panel .contents-tools button{flex:none;min-width:0;min-height:30px;padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-size:12px;text-align:center}
+#shipcfd-app .contents-panel .contents-tools .contents-width{display:inline-grid;place-items:center;width:30px;padding:0}
+#shipcfd-app .contents-tools svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+#shipcfd-app .contents-panel ul{list-style:none;margin:0;padding:0}
+#shipcfd-app .contents-panel ul ul{margin:2px 0 8px 12px;padding-left:8px;border-left:1px solid var(--line)}
+#shipcfd-app .contents-page{display:flex;align-items:center;gap:2px;margin-top:4px}
+#shipcfd-app .contents-panel a{display:block;flex:1;min-width:0;min-height:26px;padding:5px 8px;border-radius:4px;color:var(--ink);text-decoration:none;line-height:1.35}
+#shipcfd-app .contents-page a{font-weight:600}
+#shipcfd-app .contents-panel .here>.contents-page a{color:var(--blue)}
+#shipcfd-app .contents-panel a:hover{background:var(--soft);text-decoration:underline}
+#shipcfd-app .contents-panel a[aria-current]{background:var(--soft);box-shadow:inset 3px 0 0 var(--blue)}
+#shipcfd-app .contents-panel .contents-expand{flex:none;width:28px;min-width:0;min-height:28px;padding:0;text-align:center;border:0;border-radius:4px;background:transparent;color:var(--ink);font-size:16px;line-height:1}
+#shipcfd-app .contents-expand::before{content:"›";display:inline-block;transition:transform .15s}
+#shipcfd-app .contents-expand[aria-expanded="true"]::before{transform:rotate(90deg)}
+#shipcfd-app .contents-size{position:fixed;top:var(--app-chrome-bottom,var(--app-chrome-height,100px));bottom:0;left:calc(var(--contents-w) - 3px);z-index:26;width:8px;cursor:col-resize;touch-action:none}
+#shipcfd-app .contents-size::after{content:"";position:absolute;top:0;bottom:0;left:2px;width:3px}
+#shipcfd-app .contents-size:hover::after,#shipcfd-app .contents-size:focus-visible::after,#shipcfd-app.contents-sizing .contents-size::after{background:var(--blue)}
+#shipcfd-app.contents-sizing,#shipcfd-app.contents-sizing *{cursor:col-resize!important;user-select:none}
+@media(prefers-reduced-motion:reduce){#shipcfd-app .theme-switch .track::after,#shipcfd-app .contents-expand::before{transition:none}}
+@media(min-width:720px){#shipcfd-app.contents-side>:not(.app-chrome):not(.contents-panel):not(dialog){margin-left:var(--contents-w)}}
+@media(max-width:719.98px){#shipcfd-app.contents-drawer .contents-panel{top:0;z-index:40;width:min(86vw,320px);box-shadow:0 0 0 100vmax rgb(0 0 0/.45)}#shipcfd-app .contents-size,#shipcfd-app .contents-panel .contents-tools .contents-width{display:none}}
+/* Printouts are always in the light theme, without the frame's controls. */
+@media print{:root[data-theme],:root body.shipcfd-document,:root #shipcfd-app,:root[data-theme] body.shipcfd-document,:root[data-theme] #shipcfd-app{color-scheme:light}#shipcfd-app .contents-panel,#shipcfd-app .contents-toggle,#shipcfd-app .theme-switch{display:none!important}#shipcfd-app.contents-side>*{margin-left:0!important}}
+/* The scope heads every printed page, once; in print the banner and menu do not stay over the page. */
+#shipcfd-app .print-scope{display:none}
+@media print{#shipcfd-app .print-scope{display:block;margin:0 0 14px;padding:6px 10px;border-left:4px solid #b77b1f;font-size:12px;line-height:1.5}#shipcfd-app .scope-note{display:none}#shipcfd-app .app-chrome{position:static}}
+
+#shipcfd-app .mesh-action-feedback{padding:14px 17px;border-left:3px solid var(--blue);background:var(--soft);border-radius:4px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#shipcfd-app .mesh-action-feedback.error{border-color:var(--danger);background:var(--danger-bg)}
+#shipcfd-app .mesh-cluster{margin-top:18px}
+#shipcfd-app [aria-invalid="true"]{border-color:var(--danger)}
+
+/* Task controls and navigation have distinct locations. */
+#shipcfd-app .hull-file-picker{display:flex;align-items:center;gap:12px;margin:8px 0}
+#shipcfd-app .hull-file-picker #file-name{overflow-wrap:anywhere;min-width:0;font-size:13px}
+#shipcfd-app .hull-file-picker:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+#shipcfd-app .example-button{display:block;width:100%;margin:8px 0 16px;color:var(--blue);background:var(--soft);border-color:var(--blue);font-weight:600}
+#shipcfd-app .geometry-layout .field{margin-top:14px}
+#shipcfd-app .scale-guidance{border-left:3px solid var(--line);background:var(--ground);padding:10px 12px;margin:0}
+#shipcfd-app .scale-guidance strong{display:block;font-size:13px;font-weight:600}
+#shipcfd-app .scale-guidance.warning{border-color:light-dark(#9a5b00,#efbd68);background:var(--warm)}
+#shipcfd-app .scale-guidance.warning strong{color:light-dark(#815000,#f5c77d)}
+#shipcfd-app .scale-guidance span{display:block;font-size:12px;line-height:1.55;margin-top:6px;color:var(--muted)}
+#shipcfd-app .case-table{min-width:460px;width:100%}
+#shipcfd-app .removed-case-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:none;min-width:0}
+/* Selected case: the case's actions sit beside its name, and the note on what
+   is happening follows them on the same line where there is room. */
+#shipcfd-app .case-header{align-items:flex-start;gap:12px 28px}
+#shipcfd-app .case-identity{min-width:min(100%,17rem);flex:1 1 17rem}
+#shipcfd-app .case-identity h3{margin:6px 0 0;overflow-wrap:anywhere}
+#shipcfd-app .case-identity .hint{margin:4px 0 0}
+#shipcfd-app .selected-case-actions{margin:0;align-items:center;justify-content:flex-end;flex:1 1 22rem;gap:8px}
+#shipcfd-app .selected-case-actions .hint{flex:1 1 14rem;margin:0;font-size:12px;line-height:1.5;text-align:right;color:var(--ink)}
+#shipcfd-app .selected-case-actions:empty{display:none}
+#shipcfd-app .case-workspace #cluster-controls{margin-top:18px;padding:12px 16px}
+#shipcfd-app .solver-files-row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:14px}
+#shipcfd-app .solver-files-row button{flex:none}
+#shipcfd-app .solver-files-row .hint{flex:1 1 24rem;margin:0}
+#shipcfd-app #panel-results>.button-row{align-items:center;margin-bottom:14px}
+#shipcfd-app #panel-results>.button-row .hint{margin:0}
+#shipcfd-app #panel-results>.input-panel+div,#shipcfd-app #panel-results>.input-panel~.empty-result{margin-top:16px}
+#shipcfd-app .queue-summary{margin:8px 0 2px;font-size:13px;line-height:1.6}
+#shipcfd-app .queue-summary strong{font-weight:600}
+@media(max-width:700px){#shipcfd-app .selected-case-actions{justify-content:flex-start}#shipcfd-app .selected-case-actions .hint{text-align:left}}
+#shipcfd-app .case-status-active{color:light-dark(#006a7a,#83e3ef);font-weight:600}
+#shipcfd-app .progress{position:relative;overflow:hidden;border-left:3px solid light-dark(#007c91,#67d5e8);background:light-dark(#e7f6f9,#153a43);padding:14px 16px 19px;color:var(--ink)}
+#shipcfd-app .progress::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:light-dark(#007c91,#67d5e8);animation:cfd-working 1.8s ease-in-out infinite alternate}
+#shipcfd-app[data-connection="lost"] .progress::after{animation:none;display:none}
+@keyframes cfd-working{from{transform:translateX(0)}to{transform:translateX(234%)}}
+@media(prefers-reduced-motion:reduce){#shipcfd-app .progress::after{animation:none;width:100%;opacity:.65}}
+#shipcfd-app .view-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+#shipcfd-app .view-tabs button{border:0;border-radius:0;padding:12px 22px;border-bottom:3px solid transparent}
+#shipcfd-app .view-tabs button[aria-selected=true]{color:var(--blue);background:var(--soft);border-bottom-color:var(--blue);font-weight:600}
+
+#shipcfd-app .setup-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:12px 0 20px}
+#shipcfd-app .setup-summary>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
+#shipcfd-app .setup-summary dt{font-size:12px;color:var(--muted)}
+#shipcfd-app .setup-summary dd{margin:0;text-align:right;font-size:14px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+#shipcfd-app .domain-views{margin-top:16px}
+@media(max-width:1000px){#shipcfd-app .setup-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#shipcfd-app .setup-summary{grid-template-columns:1fr}}
+
+/* The dock at the foot of the window holds the compact footer only: saving and the project
+   file's folder are beside each page's own buttons. */
+#shipcfd-app{padding-bottom:var(--bottom-dock-height,34px)}
+#shipcfd-app .bottom-dock{position:fixed;bottom:0;left:0;right:0;z-index:25;max-height:38vh;overflow:auto;border-top:1px solid var(--line);background:var(--paper);box-shadow:0 -2px 7px #00000012}
+#shipcfd-app .bottom-dock .app-footer{padding:4px 18px;align-items:baseline;gap:3px 12px;font-size:11px}
+#shipcfd-app .bottom-dock .licence{flex-basis:auto;order:0;margin:0}
+#shipcfd-app .bottom-dock .licence[open]{flex-basis:100%}
+#shipcfd-app .section-heading{margin-bottom:16px}
+#shipcfd-app .section-heading h1{font-size:20px;line-height:1.35;margin:0;letter-spacing:0}
+#shipcfd-app .section-heading:has(.heading-actions:empty){justify-content:flex-start}
+#shipcfd-app .surface-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px;border-bottom:1px solid var(--line);padding:0 0 6px}
+#shipcfd-app .surface-tabs button{padding:8px 13px;min-height:36px;flex:0 0 auto}
+#shipcfd-app .surface-tabs button[aria-selected=true]{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:600}
+#shipcfd-app .surface-tabs button:disabled{opacity:.55}
+/* A label and its list on one line (Visualization, Results, Solve). */
+#shipcfd-app .inline-fields{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+#shipcfd-app .inline-field{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;margin-top:12px}
+#shipcfd-app .inline-fields>.inline-field,#shipcfd-app .viewer-caption .inline-field{margin:0}
+#shipcfd-app .inline-field[hidden]{display:none}
+#shipcfd-app .inline-field>label{margin:0;white-space:nowrap}
+#shipcfd-app .inline-field>select{margin:0;width:auto;min-width:0;max-width:36rem;flex:0 1 auto}
+#shipcfd-app .colour-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:9px;font-size:11px;color:var(--muted)}
+#shipcfd-app .colour-tabs[hidden]{display:none}
+#shipcfd-app .colour-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:5px}
+#shipcfd-app .colour-tabs button{padding:5px 11px;min-height:30px;border-radius:15px;font-size:12px}
+#shipcfd-app .colour-tabs button[aria-selected=true]{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:600}
+#shipcfd-app #view-controls{padding:14px 18px}
+#shipcfd-app #view-status{margin-bottom:0}
+#shipcfd-app #analysis-options{margin:10px 0}
+#shipcfd-app #analysis-options summary{font-weight:600;color:var(--blue);cursor:pointer}
+#shipcfd-app #analysis-options .field-pair{margin-top:10px}
+#shipcfd-app .surface-viewer .loaded-view{margin:8px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px}
+#shipcfd-app .viewer-options{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:12px;font-weight:400;color:var(--muted)}
+#shipcfd-app .viewer-options .check-label{margin:0;flex-direction:row;font-size:12px}
+#shipcfd-app .viewer-options .inline-field{margin:0;gap:6px}
+#shipcfd-app .viewer-options select{padding:3px 6px;font-size:12px;min-height:0}
+#shipcfd-app .surface-viewer .viewer-note{margin:4px 12px;font-size:11px}
+#shipcfd-app .plot-controls [data-readout]{font-variant-numeric:tabular-nums;min-height:1.6em}
+@media(max-width:600px){#shipcfd-app .bottom-dock .app-footer{padding-left:10px;padding-right:10px}#shipcfd-app .bottom-dock .app-footer p{max-width:100%;font-size:10px}#shipcfd-app .surface-tabs button{padding:6px 10px;font-size:12px}#shipcfd-app .section-heading h1{font-size:18px}}
+@media print{#shipcfd-app{padding-bottom:0}#shipcfd-app .bottom-dock{position:static;max-height:none;box-shadow:none}#shipcfd-app .surface-tabs,#shipcfd-app .project-location,#shipcfd-app .scope-link{display:none}}
+
+/* Full-width notes wrap naturally; no separate technical caption panels. */
+#shipcfd-app .surface-summary{display:block;width:100%;max-width:none;white-space:normal}
+#shipcfd-app .surface-summary{margin:8px 0 0;font-size:12px;line-height:1.5}
+#shipcfd-app .attention-panel{margin:0 0 20px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid light-dark(#a96912,#e8b269);border-radius:6px;background:var(--paper)}
+#shipcfd-app .attention-panel.blocking{border-left-color:var(--danger)}
+#shipcfd-app .attention-panel h2{font-size:15px;margin:0}
+#shipcfd-app .attention-panel .diagnostic-list{margin:10px 0 0}
+#shipcfd-app #setup-notes{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px;align-items:start}
+#shipcfd-app #setup-notes .check-note{padding:8px 10px;border-left-width:2px}
+#shipcfd-app #setup-notes .diagnostic p{margin:0;line-height:1.5;overflow-wrap:anywhere}
+/* Closed: only the header and one message remain (Close application). */
+#shipcfd-app.app-is-closed{padding-bottom:0!important}
+#shipcfd-app.app-is-closed :is(.top-nav,#contents-panel,.app-layout,#bottom-dock,#close-app){display:none!important}
+#shipcfd-app .app-closed{max-width:640px;margin:96px auto;padding:0 20px;text-align:center}
+#shipcfd-app .app-closed h2{font-size:24px;margin:0 0 14px}
+#shipcfd-app .app-closed p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+
+/* Compact setup pages: a choice between two or three options is a row of radio buttons beside
+   its label, notes stand beside the controls they explain, and the panels take less height. */
+#shipcfd-app .scope-link{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--ink)}
+#shipcfd-app .scope-link a{color:var(--blue);text-underline-offset:3px}
+#shipcfd-app .input-panel{padding:14px 16px}
+#shipcfd-app .input-panel>h2{margin:0 0 10px}
+#shipcfd-app .field,#shipcfd-app .geometry-layout .field{margin-top:12px}
+#shipcfd-app .input-panel .hint{margin-top:8px}
+#shipcfd-app .input-panel>details{margin-top:12px}
+#shipcfd-app .geometry-layout,#shipcfd-app .two-columns,#shipcfd-app .condition-review{gap:16px}
+#shipcfd-app .condition-review{margin-bottom:16px}
+#shipcfd-app .example-button{margin:8px 0 4px}
+#shipcfd-app button.choose-file{font-weight:700;border:2px solid var(--ink)}
+#shipcfd-app .choice-field,#shipcfd-app .bow-field{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+#shipcfd-app .choice-label{font-size:12px;font-weight:500;line-height:1.5}
+#shipcfd-app .choice-options{display:flex;flex-wrap:wrap;gap:4px 14px}
+#shipcfd-app label.choice{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:400;line-height:1.45;cursor:pointer}
+#shipcfd-app label.choice input{width:16px;height:16px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--blue)}
+#shipcfd-app label.choice:has(input:disabled){cursor:not-allowed;opacity:.6}
+#shipcfd-app .bow-field>.hint{flex-basis:100%;margin:0}
+#shipcfd-app .bow-status{margin-left:7px;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;background:var(--soft);color:var(--blue)}
+#shipcfd-app .bow-status[data-state="detected"]{background:var(--success-bg);color:var(--success)}
+#shipcfd-app .bow-status[data-state="overridden"],#shipcfd-app .bow-status[data-state="please-choose"]{background:var(--warm);color:light-dark(#7a4a00,#f5c77d)}
+#shipcfd-app .scale-row{display:flex;align-items:center;gap:8px}
+#shipcfd-app .scale-row label{margin:0;white-space:nowrap}
+#shipcfd-app .scale-row input{width:6.5rem;margin:0;padding:5px 8px}
+#shipcfd-app .scale-field .field-help{margin-top:4px}
+#shipcfd-app .viewer-toolbar{padding:6px 12px}
+#shipcfd-app .viewer-caption{padding:0 14px 8px}
+#shipcfd-app .dimensions{display:flex;flex-wrap:wrap;gap:4px 22px;padding:7px 14px}
+#shipcfd-app .dimensions>div{display:flex;align-items:baseline;gap:6px}
+#shipcfd-app .dimensions dt{font-size:12px}
+#shipcfd-app .dimensions dt::after{content:":"}
+#shipcfd-app .dimensions dd{margin:0;font-size:15px;letter-spacing:0}
+#shipcfd-app .scale-guidance{padding:7px 10px}
+/* Hydrostatics as a table, under a status line that is marked when the condition is resolved. */
+#shipcfd-app .hydro-status{margin:0 0 8px;padding:7px 10px;border-left:3px solid var(--line);border-radius:3px;background:var(--ground);font-size:13px;line-height:1.5;color:var(--ink)}
+#shipcfd-app .hydro-status[data-state="resolved"]{border-color:var(--success);background:var(--success-bg);color:var(--success);font-weight:600}
+#shipcfd-app .hydro-status[data-state="attention"]{border-color:light-dark(#a96912,#e8b269);background:var(--warm)}
+#shipcfd-app .hydro-table{width:100%;max-width:26rem;font-size:13px}
+#shipcfd-app .hydro-table th,#shipcfd-app .hydro-table td{padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
+#shipcfd-app .hydro-table th{font-size:12.5px;font-weight:500;color:var(--muted);text-align:left}
+#shipcfd-app .hydro-table td{text-align:right;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+/* Mesh setup: the three resolutions, each with what it is for. */
+#shipcfd-app .mesh-field .choice-label{font-size:14px;font-weight:600}
+#shipcfd-app .choice-list{display:grid;gap:6px;margin-top:6px}
+#shipcfd-app .choice-list label.choice{align-items:flex-start}
+#shipcfd-app .choice-list label.choice input{margin-top:2px}
+#shipcfd-app .mesh-yplus{display:block;font-size:12px;color:var(--muted)}
+#shipcfd-app .mesh-yplus.outside{color:light-dark(#815000,#f5c77d);font-weight:600}
+#shipcfd-app .mesh-panel .field-pair{max-width:60rem}
+#shipcfd-app #runtime-box{margin-top:12px}
+#shipcfd-app .resource-note{margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+#shipcfd-app .resource-note strong{font-weight:600;color:var(--ink)}
+#shipcfd-app .resource-note #resource-warning{margin:8px 0 0}
+#shipcfd-app .mesh-action-feedback{margin-top:12px}
+/* The row that ends a page: what is saved at the left; the project file's folder, Save and Continue at the right. */
+#shipcfd-app .section-footer{flex-wrap:wrap;gap:8px 20px;margin-top:14px;padding-top:10px}
+#shipcfd-app .footer-actions{align-items:center;margin-left:auto}
+#shipcfd-app .footer-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;min-width:0}
+#shipcfd-app .section-footer .footer-note{font-size:13.5px;font-weight:600;color:var(--blue)}
+#shipcfd-app .section-footer .setup-save-status{padding:1px 0 1px 8px;border-left:3px solid var(--success);font-size:12px;line-height:1.5;color:var(--muted)}
+#shipcfd-app .section-footer .setup-save-status.unsaved{border-left-color:light-dark(#b66b12,#e8b269);color:var(--ink)}
+#shipcfd-app .section-footer .setup-save-status:empty,#shipcfd-app .section-footer>span:empty{display:none}
+#shipcfd-app .section-footer .save-state{padding:5px 10px;border-left:3px solid var(--line);border-radius:3px;font-size:13px;font-weight:600;line-height:1.45;color:var(--ink)}
+#shipcfd-app .section-footer .save-state[data-state="saved"]{border-color:var(--success);background:var(--success-bg);color:var(--success)}
+#shipcfd-app .section-footer .save-state[data-state="unsaved"]{border-color:light-dark(#a96912,#e8b269);background:var(--warm);color:light-dark(#6f4300,#f5c77d)}
+#shipcfd-app .section-footer .save-state:empty{display:none}
+#shipcfd-app .case-group{margin:12px 0;padding:14px 16px}
+#shipcfd-app .case-workspace{margin-top:16px;padding:16px 18px}
+@media(pointer:coarse){#shipcfd-app label.choice{min-height:44px}}
+#shipcfd-app .mesh-panel>.field:first-child{margin-top:0}
+/* The condition's preview takes the height of the inputs beside it. */
+#shipcfd-app .condition-review{align-items:stretch}
+#shipcfd-app .condition-review>.geometry-panel{display:flex;flex-direction:column}
+#shipcfd-app #condition-view{flex:1 1 0;height:0;min-height:350px}
+@media(max-width:850px){#shipcfd-app #condition-view{min-height:300px}}
+/* the selected case as a stack of boxes, one per section; the statuses of a case in one box,
+   a line each; logs with their buttons beside the heading; the page's own actions fixed above the footer;
+   notices in their own colours. */
+#shipcfd-app .case-stack{display:grid;gap:12px;margin-top:12px;min-width:0}
+#shipcfd-app .case-stack[hidden],#shipcfd-app .section-box[hidden]{display:none}
+#shipcfd-app .section-box{border:1px solid var(--line);border-radius:7px;padding:12px 16px;background:var(--paper);min-width:0}
+#shipcfd-app #case-selection-empty{margin-top:12px}
+#shipcfd-app .section-box>h2,#shipcfd-app .section-box>h3{margin:0 0 6px;font-size:15px}
+#shipcfd-app details.section-box>summary{font-size:14px;font-weight:600;cursor:pointer}
+#shipcfd-app details.section-box[open]>summary{margin-bottom:8px}
+#shipcfd-app details.section-box>p{margin:6px 0}
+#shipcfd-app .case-card .case-header{margin:0}
+#shipcfd-app .case-identity{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+#shipcfd-app .case-identity h2,#shipcfd-app .case-identity h3{margin:0;font-size:16px}
+#shipcfd-app .case-identity h3{overflow-wrap:anywhere}
+#shipcfd-app .case-identity h2::after{content:":"}
+#shipcfd-app .case-stack>*,#shipcfd-app .case-stack details.section-box,#shipcfd-app .case-stack>div>details.section-box{margin-top:0;margin-bottom:0}
+#shipcfd-app #case-solve-stage{display:grid;gap:12px}
+#shipcfd-app #case-solve-stage[hidden],#shipcfd-app #case-mesh-stage[hidden]{display:none}
+#shipcfd-app .case-identity .hint{flex-basis:100%;margin:2px 0 0}
+#shipcfd-app .case-card>.saved-solver-target{margin:4px 0 0}
+#shipcfd-app .case-card>.saved-solver-target[hidden]{display:none}
+#shipcfd-app .case-card .solver-files-row{margin-top:8px}
+#shipcfd-app .case-card .solver-files-row button{padding:5px 11px}
+#shipcfd-app .status-box{display:grid;gap:4px;margin-top:10px;padding:8px 12px;border-left:3px solid var(--line);border-radius:3px;background:var(--ground)}
+#shipcfd-app .status-box:not(:has(>:not([hidden]) .diagnostic)){display:none}
+#shipcfd-app .status-box .stage-info,#shipcfd-app .status-box .diagnostic-list{display:grid;gap:4px;margin:0}
+#shipcfd-app .status-box .stage-info:empty,#shipcfd-app .status-box .diagnostic-list:empty,#shipcfd-app .status-box [hidden]{display:none}
+#shipcfd-app .status-box .diagnostic,#shipcfd-app .status-lines .diagnostic{border-radius:3px}
+#shipcfd-app .status-box .diagnostic{padding:0;border:0;background:none}
+#shipcfd-app .status-box .diagnostic>strong,#shipcfd-app .status-lines .diagnostic>strong{display:inline;font-size:13px}
+#shipcfd-app .status-box .diagnostic>strong::after,#shipcfd-app .status-lines .diagnostic>strong::after{content:": "}
+#shipcfd-app .status-box .diagnostic>p,#shipcfd-app .status-lines .diagnostic>p{display:inline;margin:0;font-size:13px;line-height:1.55}
+#shipcfd-app .status-box .diagnostic.warning>strong{color:light-dark(#815000,#f5c77d)}
+#shipcfd-app .status-box .diagnostic.progress>strong{color:var(--blue)}
+/* the moving bar of a running stage belongs to the whole status box, below its lines */
+#shipcfd-app .status-box .diagnostic.progress{position:static;overflow:visible}
+#shipcfd-app .status-box .diagnostic.progress::after{display:none}
+#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.progress){position:relative;overflow:hidden;padding-bottom:13px}
+#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.progress)::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:light-dark(#007c91,#67d5e8);animation:cfd-working 1.8s ease-in-out infinite alternate}
+#shipcfd-app[data-connection="lost"] .status-box::after{animation:none;display:none}
+@media(prefers-reduced-motion:reduce){#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.progress)::after{animation:none;width:100%;opacity:.65}}
+#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.success){border-color:var(--success);background:var(--success-bg)}
+#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.progress){border-color:var(--blue);background:var(--soft)}
+#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.warning){border-color:light-dark(#a96912,#e8b269);background:var(--warm)}
+#shipcfd-app .status-box:has(>:not([hidden]) .diagnostic.error){border-color:var(--danger);background:var(--danger-bg)}
+#shipcfd-app .status-lines{margin:8px 0 0;gap:4px}
+#shipcfd-app .status-lines:empty{display:none}
+#shipcfd-app .status-lines .diagnostic{padding:5px 10px}
+#shipcfd-app .case-card .failure-help{margin:10px 0 0}
+#shipcfd-app .log-box{position:relative}
+.shipcfd-document #shipcfd-app .log-box .log-controls,#shipcfd-app .log-box .log-controls{position:absolute;top:8px;right:12px;margin:0;gap:6px}
+#shipcfd-app .log-box .log-controls button,#shipcfd-app .plot-actions button{min-height:0;padding:3px 10px;font-size:12px}
+#shipcfd-app .log-box>.hint{margin:0 0 6px;font-size:11.5px}
+#shipcfd-app .log-box>pre{margin:0}
+@media(max-width:700px){.shipcfd-document #shipcfd-app .log-box .log-controls,#shipcfd-app .log-box .log-controls{position:static;margin:0 0 6px}}
+#shipcfd-app .solver-monitors{gap:12px;align-items:stretch}
+#shipcfd-app .solver-monitors>.section-box>.hint{margin:0 0 6px}
+#shipcfd-app .section-box .plot-controls{margin:8px 0 0;padding:0;border:0;background:none}
+#shipcfd-app .section-box .plot-controls .hint{margin:4px 0}
+#shipcfd-app .plot-actions{gap:6px 8px}
+#shipcfd-app .plot-controls button[data-apply]{padding:6px 14px;font-size:12px}
+#shipcfd-app .monitor-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:28px;margin:0 0 4px}
+#shipcfd-app .monitor-head h3{margin:0;font-size:15px}
+#shipcfd-app .monitor-head .residual-choice{margin:0}
+#shipcfd-app .solver-monitors canvas.plot{height:260px;margin-top:6px}
+#shipcfd-app #resolved-panel .setup-summary{margin:0}
+#shipcfd-app #resolved-panel.case-stack{margin-top:12px}
+/* the actions of a page stay in view, above the footer line */
+#shipcfd-app main>section>.section-footer{position:sticky;bottom:var(--bottom-dock-height,34px);z-index:20;margin:14px -12px 0;padding:8px 12px;background:var(--paper);box-shadow:0 -3px 6px -4px #00000030}
+@media print{#shipcfd-app main>section>.section-footer{position:static;box-shadow:none}}
+/* notices: what the application has just done, in blue; what needs attention, in amber; the queue */
+#shipcfd-app .notice{border-left:4px solid var(--blue);background:var(--soft);color:light-dark(#0b3d73,#bcd9ff);padding:9px 14px;margin-bottom:12px;font-size:13px;font-weight:600;line-height:1.5}
+#shipcfd-app .notice.error{border-left-color:light-dark(#a96912,#e8b269);background:var(--warm);color:light-dark(#6f4300,#f5c77d)}
+#shipcfd-app .queue-summary{margin:0 0 10px;padding:7px 12px;border-left:4px solid light-dark(#006a7a,#83e3ef);border-radius:4px;background:light-dark(#e6f6f8,#0f3138);color:light-dark(#00505c,#a8ecf5);font-size:13px;line-height:1.5}
+#shipcfd-app .queue-summary[hidden]{display:none}
+/* Hull and Condition */
+#shipcfd-app .scale-guidance.within{border-color:var(--success);background:var(--success-bg)}
+#shipcfd-app .scale-guidance.within strong{color:var(--success)}
+#shipcfd-app .scale-guidance[hidden]{display:none}
+#shipcfd-app .condition-caption{flex-direction:column;gap:2px;font-size:12px;color:var(--ink)}
+#shipcfd-app .either-note{margin:-4px 0 8px}
+#shipcfd-app input:disabled{background:var(--ground);color:var(--muted);cursor:not-allowed}
+#shipcfd-app details.results-method{margin-top:14px}
+
+/* the answer to an action of the user has its own colour */
+#shipcfd-app{--action:light-dark(#5b3aa8,#c7b3ff);--action-bg:light-dark(#f2edfc,#2a2247);--state:light-dark(#00606e,#8fe3ee)}
+#shipcfd-app .notice.action,#shipcfd-app .mesh-action-feedback:not(.error){border-left-color:var(--action);background:var(--action-bg);color:var(--action);font-weight:600}
+#shipcfd-app .mesh-action-feedback{padding:9px 14px;font-size:13px;line-height:1.5}
+/* the saved target and the solver files share a line */
+#shipcfd-app .target-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:4px 0 0}
+#shipcfd-app .target-row:not(:has(>:not([hidden]))){display:none}
+#shipcfd-app .target-row .saved-solver-target{margin:0}
+#shipcfd-app .case-card .target-row .solver-files-row{display:flex;flex:1 1 22rem;flex-wrap:nowrap;align-items:center;gap:10px;min-width:0;margin:0}
+#shipcfd-app .case-card .target-row .solver-files-row[hidden]{display:none}
+#shipcfd-app .case-card .target-row .solver-files-row button{flex:none;min-height:0;padding:3px 10px;font-size:12px}
+#shipcfd-app .target-row .solver-files-row .hint{flex:1 1 auto;margin:0;font-size:12px;line-height:1.4}
+/* plots: a line to read, a line for the pointer, and the axes always in view */
+#shipcfd-app .plot-controls .plot-readout{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums;min-height:1.5em}
+#shipcfd-app .plot-value{color:var(--blue);font-weight:700}
+#shipcfd-app .plot-controls .plot-help{margin:2px 0 6px;font-size:12px}
+#shipcfd-app .plot-adjust{padding-top:6px;border-top:1px solid var(--line)}
+#shipcfd-app .plot-adjust-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+#shipcfd-app .plot-adjust-head h4{margin:0;font-size:13px;font-weight:600;color:var(--ink)}
+#shipcfd-app .plot-state{font-style:italic;font-size:12px;color:var(--state)}
+#shipcfd-app .plot-axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));align-items:center;gap:6px 14px;margin:6px 0}
+#shipcfd-app .plot-axes label{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;font-weight:500;white-space:nowrap}
+#shipcfd-app .plot-axes input{flex:1 1 0;min-width:0;min-height:28px;padding:2px 6px;font-size:12px}
+#shipcfd-app .plot-choices{margin:3px 0}
+#shipcfd-app .plot-choices label.choice{font-size:12px}
+#shipcfd-app .plot-choices .choice-label{min-width:6.5rem}
+#shipcfd-app .plot-adjust .plot-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+#shipcfd-app .plot-adjust .plot-actions button{min-height:30px;padding:4px 12px;font-size:12.5px;font-weight:600;border-color:var(--blue);color:var(--blue)}
+#shipcfd-app .plot-adjust [data-error]:empty{display:none}
+@media(max-width:540px){#shipcfd-app .plot-axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* a page's actions: a lower row, at the foot of the window also on a short page */
+#shipcfd-app main>section:not([hidden]):has(>.section-footer){display:flex;flex-direction:column;min-height:var(--page-room,0px)}
+#shipcfd-app main>section>.section-footer{margin:auto -12px 0;padding:5px 12px;border-top:1px solid var(--line)}
+#shipcfd-app main>section>:has(+.section-footer){margin-bottom:14px}
+#shipcfd-app main>section>.section-footer button{min-height:32px;padding:5px 13px}
+@media print{#shipcfd-app main>section:has(>.section-footer){display:block;min-height:0}}
+/* With its exports the foot of Results takes several rows in a narrow window; there it stays at the end of the page. */
+@media(max-width:900px){#shipcfd-app main>section>.section-footer:has(.footer-exports){position:static;box-shadow:none}}
+/* what a selection has, said beside it */
+#shipcfd-app .state-note{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--state)}
+#shipcfd-app .state-note span:empty{display:none}
+#shipcfd-app .state-note #analysis-status{font-weight:400}
+#shipcfd-app .state-note #result-settings-status:not(:empty)+#analysis-status:not(:empty)::before{content:"· "}
+#shipcfd-app .results-select .choice-field[hidden]{display:none}
+#shipcfd-app .analysis-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#shipcfd-app .analysis-row[hidden]{display:none}
+#shipcfd-app .analysis-row .inline-field{margin:0}
+#shipcfd-app .analysis-row input[type=number]{width:8.5rem;margin:0}
+#shipcfd-app .analysis-row .check-label{margin:0}
+#shipcfd-app .analysis-row .hint{flex:1 1 100%;margin:0}
+/* values as a table of two columns */
+#shipcfd-app .value-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:1px solid var(--line);border-radius:5px;background:var(--paper);overflow:hidden}
+#shipcfd-app .value-table>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 14px}
+/* Four columns: two quantities and their values on each row, rows striped in pairs. */
+#shipcfd-app .value-table>div:nth-child(4n+3),#shipcfd-app .value-table>div:nth-child(4n+4){background:var(--ground)}
+#shipcfd-app .value-table>div:nth-child(even){border-left:1px solid var(--line)}
+@media(max-width:760px){#shipcfd-app .value-table{grid-template-columns:minmax(0,1fr)}#shipcfd-app .value-table>div:nth-child(n){background:none;border-left:0}#shipcfd-app .value-table>div:nth-child(even){background:var(--ground)}}
+#shipcfd-app .value-table dt{font-size:13px;line-height:1.45;color:var(--ink)}
+#shipcfd-app .value-table dd{margin:0;font-size:15px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)}
+#shipcfd-app .value-table .coefficient-ci{display:inline;margin:0 0 0 6px;font-size:11.5px;font-weight:400}
+#shipcfd-app .result-note{margin:0;padding:8px 14px;font-size:13px;line-height:1.55}
+#shipcfd-app .result-note:not(.warning){border-left:3px solid var(--line);border-radius:3px;background:var(--ground)}
+#shipcfd-app .note-lines{display:grid;gap:3px;margin:0;padding:0;list-style:none;font-size:13px;line-height:1.5}
+#shipcfd-app .result-note details{margin-top:6px}
+#shipcfd-app .plot-box>h2{margin:0 0 6px;font-size:15px}
+#shipcfd-app #result-content>h2{margin:0;font-size:17px}
+/* Results: the exports stand at the left of the foot of the page, the project's folder and saving at the right. */
+#shipcfd-app .footer-exports{margin-left:0;justify-content:flex-start}
+/* Visualization */
+#shipcfd-app #view-controls .state-note{margin:0}
+#shipcfd-app .view-status{margin:8px 0 0;padding:6px 12px;border-left:3px solid var(--line);border-radius:3px;background:var(--ground);font-size:13px;line-height:1.5;color:var(--ink)}
+#shipcfd-app .view-status.ready{border-left-color:var(--success);background:var(--success-bg);color:var(--success);font-weight:600}
+#shipcfd-app .loaded-title{display:flex;flex:1 1 20rem;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-width:0}
+#shipcfd-app .loaded-title .surface-summary{display:inline;width:auto;margin:0;font-size:12px;font-weight:400;color:var(--muted)}
+#shipcfd-app .loaded-title .surface-summary.warning{color:light-dark(#815000,#f5c77d)}
+#shipcfd-app .viewer-toolbar #view-cancel{font-weight:700}
+#shipcfd-app .plot-legend:empty{display:none}
+
+/* "OpenNAOE" in a corner of the 3D view; it moves left when the colour legend is at the bottom right. */
+#shipcfd-app .surface-image .brand-mark{position:absolute;z-index:2;right:10px;bottom:8px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--muted);opacity:.8;pointer-events:none;user-select:none}
+#shipcfd-app .surface-image:has(.field-legend[data-position="bottom-right"]:not([hidden])) .brand-mark{right:auto;left:10px}
+
+/* animation of the free surface. The choice in Solver settings stands in a marked box. */
+#shipcfd-app .animation-choice{margin:16px 0 0;padding:12px 14px;border:2px solid var(--action);border-radius:6px;background:var(--action-bg)}
+#shipcfd-app .animation-choice .check-label{font-weight:600;font-size:14px}
+#shipcfd-app .animation-choice .hint{margin:6px 0 0 30px}
+#shipcfd-app .animation-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px;border-bottom:1px solid var(--line)}
+#shipcfd-app .animation-controls input[type=range]{flex:1 1 220px;min-width:160px}
+#shipcfd-app .animation-speed{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+#shipcfd-app .animation-controls select{width:auto;flex:0 0 auto}
+#shipcfd-app .animation-controls label{margin:0}
+#shipcfd-app .animation-controls output{min-width:13rem;font-variant-numeric:tabular-nums;color:var(--state);font-style:italic}
+#shipcfd-app .animation-clock{position:absolute;z-index:2;left:12px;bottom:8px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 0 3px var(--paper),0 0 2px var(--paper);pointer-events:none}
+#shipcfd-app .animation-clock:empty{display:none}
+/* The axes of the view (view3d.js), at the lower left above the time; at the upper left where the legend has that corner. */
+#shipcfd-app .view-axes{position:absolute;z-index:2;left:8px;bottom:22px;width:104px;height:104px;border:0;background:transparent;pointer-events:none}
+#shipcfd-app .surface-image:has(.field-legend[data-position="bottom-left"]:not([hidden])) .view-axes{bottom:auto;top:8px}
+/* The vertical datum: an offer where the keel is not at z = 0, and its state once taken. */
+#shipcfd-app .datum-offer{margin:12px 0;padding:12px 14px;border-left:3px solid var(--danger);border-radius:4px;background:var(--danger-bg);font-size:13px;line-height:1.6}
+#shipcfd-app .datum-offer.applied{border-color:var(--blue);background:var(--soft)}
+#shipcfd-app .datum-offer>strong{display:block}
+#shipcfd-app .datum-offer p{margin:4px 0 10px;overflow-wrap:anywhere}
+#shipcfd-app .datum-offer[hidden]{display:none}
+/* The animation is as tall as the window allows, so that the mirrored hull and its waves fit. */
+#shipcfd-app #animation-canvas{display:block;width:100%;height:clamp(360px,62vh,640px);background:#f0f5fa;touch-action:none;cursor:grab}
+@media(max-width:540px){#shipcfd-app #animation-canvas{height:320px}}
+#shipcfd-app .animation-controls .animation-mirror{display:inline-flex;align-items:center;gap:6px}
+/* The application may open with a choice of calculation method. */
+#shipcfd-app #panel-method{container-type:inline-size;--sea:light-dark(#036b77,#5fd7d6)}
+#shipcfd-app #panel-method .section-heading{align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin-bottom:5px}
+#shipcfd-app #panel-method .scope-link{margin:0;font-size:12px}
+#shipcfd-app .method-lead{margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--ink)}
+#shipcfd-app .method-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:16px}
+#shipcfd-app .method-card{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;min-width:0}
+#shipcfd-app .method-card:hover{border-color:var(--blue)}
+#shipcfd-app .method-card:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--soft)}
+#shipcfd-app .method-card:has(input:focus-visible),#shipcfd-app .method-compare:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#shipcfd-app .method-name{display:flex;align-items:center;gap:9px;font-size:16px;color:var(--ink)}
+#shipcfd-app .method-name input{margin:0;width:17px;height:17px;flex:none;accent-color:var(--blue)}
+#shipcfd-app .method-text{font-size:13px;line-height:1.55;color:var(--ink)}
+#shipcfd-app .method-feature{font-size:12.5px;font-weight:600;color:var(--sea);border-top:1px solid var(--line);padding-top:9px}
+#shipcfd-app .method-figure{display:block;overflow:hidden;width:100%;height:clamp(88px,9cqi,125px);border-radius:4px;background:var(--ground);fill:none;stroke-linecap:round;stroke-linejoin:round}
+#shipcfd-app .method-figure .hull{fill:light-dark(#153f60,#326591);stroke:light-dark(#152f4b,#b2dbfc);stroke-width:1.5}
+#shipcfd-app .method-figure .mirror{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4}
+#shipcfd-app .method-figure .water,#shipcfd-app .method-figure .curve{stroke:var(--blue);stroke-width:2.2}
+#shipcfd-app .method-figure .current{stroke:var(--sea);stroke-width:1.25}
+#shipcfd-app .method-figure .axis,#shipcfd-app .method-figure .arrow{stroke:var(--muted);stroke-width:1.5}
+#shipcfd-app .method-figure .fine{stroke:var(--muted);opacity:.27;stroke-width:.8}
+#shipcfd-app .method-figure .mean{stroke:var(--sea);stroke-width:1.7;stroke-dasharray:5 4}
+#shipcfd-app .method-figure .water-fill,#shipcfd-app .method-figure .window{fill:var(--sea);opacity:.12}
+#shipcfd-app .method-current{margin:0;font-size:13px;font-weight:600;color:var(--ink)}
+#shipcfd-app .method-comparison h2{font-size:15px;margin:18px 0 6px}
+#shipcfd-app .method-compare{margin:0 0 8px}
+#shipcfd-app .method-compare table{width:100%;min-width:0;table-layout:fixed}
+#shipcfd-app .method-compare th[scope=row],#shipcfd-app .method-compare thead td{width:18%;font-weight:550}
+#shipcfd-app .method-compare td,#shipcfd-app .method-compare th{vertical-align:top;font-size:12.5px;line-height:1.42;text-align:left;white-space:normal;padding:7px 10px}
+#shipcfd-app .method-compare thead th{color:var(--ink);font-weight:650}
+#shipcfd-app .method-compare thead{background:var(--ground)}
+#shipcfd-app .method-compare .is-chosen{background:var(--soft)}
+#shipcfd-app .method-compare thead .is-chosen{color:var(--blue);box-shadow:inset 0 2px var(--blue)}
+#shipcfd-app .method-evidence{display:block;margin-top:4px;color:var(--muted);font-size:12px;font-weight:400;line-height:1.5}
+#shipcfd-app .method-note{margin:0;font-size:12px}
+#shipcfd-app .method-note a,#shipcfd-app .setup-method a{color:var(--blue);text-underline-offset:3px}
+#shipcfd-app .setup-method{margin:0;font-size:13px;color:var(--muted)}
+#shipcfd-app .setup-method[hidden]{display:none}
+#shipcfd-app .setup-method strong{font-weight:650;color:var(--ink)}
+#shipcfd-app .setup-method a{font-weight:600}
+#shipcfd-app.method-choice .section-heading:has(.setup-method){flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+/* What the reader should not miss: cases left out of a list, a limit of the method, the next step. */
+#shipcfd-app :is(.key-note,.method-guidance){position:relative;margin:12px 0 0;padding:9px 14px 9px 42px;border:1px solid light-dark(#9cc1e4,#456887);border-left:4px solid var(--blue);border-radius:4px;background:var(--paper);color:light-dark(#0b4a86,#b9dcff);font-size:13.5px;font-weight:600;line-height:1.5}
+#shipcfd-app :is(.key-note,.method-guidance)::before{content:"i";position:absolute;left:13px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--blue);color:var(--paper);font:700 12px/18px system-ui,sans-serif;text-align:center}
+#shipcfd-app .method-guidance{margin-bottom:12px}
+#shipcfd-app :is(.key-note,.method-guidance):is([hidden],:empty){display:none}
+/* Both reference pages use the section width for text and centre each table within it. */
+#shipcfd-app :is(#panel-validation,#panel-help)>:not([hidden]){margin:0 0 10px}
+#shipcfd-app .scope-note a{color:var(--blue);text-underline-offset:3px}
+#shipcfd-app :is(#panel-validation,#panel-help){container-type:inline-size}
+#shipcfd-app .reference-toggle{min-height:32px;padding:5px 13px;min-width:104px}
+#shipcfd-app .reference-section{border:1px solid var(--line);border-radius:7px;background:var(--paper);font-size:14px}
+#shipcfd-app :is(.reference-section,.reference-subsection)>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none;color:var(--ink)}
+#shipcfd-app :is(.reference-section,.reference-subsection)>summary::-webkit-details-marker{display:none}
+#shipcfd-app :is(.reference-section,.reference-subsection)>summary::before{content:"";flex:none;width:6px;height:6px;border:solid var(--blue);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(-45deg);transition:transform .12s}
+#shipcfd-app :is(.reference-section,.reference-subsection)[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
+#shipcfd-app .reference-section>summary{padding:12px 18px;border-radius:6px}
+#shipcfd-app :is(.reference-section,.reference-subsection)>summary:hover{background:var(--soft)}
+#shipcfd-app .reference-section[open]>summary{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+#shipcfd-app .reference-section>summary h2{margin:0;font-size:16px;font-weight:650;line-height:1.4}
+#shipcfd-app .reference-subsection>summary h3{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+#shipcfd-app .reference-number{display:inline-block;min-width:1.1em;color:var(--blue);font-variant-numeric:tabular-nums}
+#shipcfd-app .reference-subsection .reference-number{min-width:1.8em}
+#shipcfd-app .reference-section>.reference-body{padding:12px 18px 14px}
+#shipcfd-app .reference-subsection{margin:0;border-top:1px solid var(--line);font-size:14px}
+#shipcfd-app .reference-body>.reference-subsection:first-child{border-top:0}
+#shipcfd-app .reference-body>:not(.reference-subsection)+.reference-subsection{margin-top:12px}
+#shipcfd-app .reference-subsection>summary{padding:9px 6px}
+#shipcfd-app .reference-subsection>.reference-body{padding:0 6px 12px 22px}
+#shipcfd-app .reference-body :is(p,li){font-size:14px;line-height:1.55;color:var(--ink)}
+#shipcfd-app .reference-body :is(p,ul,ol){margin:0 0 10px}
+#shipcfd-app .reference-body>:last-child{margin-bottom:0}
+#shipcfd-app .reference-body .reference-note{font-size:13px;color:var(--muted)}
+#shipcfd-app .reference-list,#shipcfd-app .reference-sources{padding-left:20px;display:grid;gap:6px}
+#shipcfd-app .reference-sources{padding-left:26px}
+#shipcfd-app .reference-body a{color:var(--blue);text-underline-offset:3px}
+#shipcfd-app .reference-body .table-wrap{margin:0 auto 10px;max-width:920px}
+#shipcfd-app .reference-body table{width:100%;min-width:0}
+#shipcfd-app .reference-body tr>:first-child:nth-last-child(2){width:22%}
+#shipcfd-app .reference-body tr>:first-child:nth-last-child(3){width:20%}
+#shipcfd-app .reference-body tr>:nth-child(2):nth-last-child(2){width:40%}
+#shipcfd-app .reference-body code{overflow-wrap:normal;word-break:normal}
+#shipcfd-app .reference-body :is(th,td){min-width:0!important;padding:7px 10px;font-size:13px;line-height:1.45;vertical-align:top;text-align:left;white-space:normal;overflow-wrap:normal!important;word-break:normal!important;color:var(--ink)}
+#shipcfd-app .reference-body thead th{background:var(--ground);font-weight:650}
+#shipcfd-app .reference-body th[scope=row]{font-weight:600}
+#shipcfd-app .reference-body th[scope=row] small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+#shipcfd-app .reference-body tfoot :is(th,td){border-top:1px solid var(--line);font-weight:600;background:var(--soft)}
+@container (max-width:620px){
+  #shipcfd-app .reference-section>summary{padding:11px 12px}
+  #shipcfd-app .reference-section>.reference-body{padding:11px 12px 12px}
+  #shipcfd-app .reference-subsection>.reference-body{padding:0 0 11px 0}
+  #shipcfd-app .reference-body :is(th,td){padding:6px 7px}
+}
+@media print{
+  #shipcfd-app .reference-toggle{display:none}
+  #shipcfd-app :is(.reference-section,.reference-subsection)>summary::before{display:none}
+  #shipcfd-app .reference-section{border:0}
+}
+@container (max-width: 795px){
+  #shipcfd-app .method-cards{grid-template-columns:minmax(0,1fr);gap:10px}
+  #shipcfd-app .method-card{grid-template-columns:30% 1fr;grid-template-rows:auto 1fr auto;gap:6px 16px;padding:12px}
+  #shipcfd-app .method-figure{grid-row:1/4;grid-column:1;height:100%}
+  #shipcfd-app .method-feature{border:0;padding:0}
+}
+@container (max-width: 515px){
+  #shipcfd-app .method-card{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:8px}
+  #shipcfd-app .method-figure{grid-row:auto;grid-column:auto;height:84px}
+  #shipcfd-app #panel-method .section-footer{gap:5px}
+  #shipcfd-app #panel-method .section-footer .method-note{display:none}
+  #shipcfd-app .method-lead{font-size:13px}
+}
+/* With two methods both alternatives fit alongside the row heading on a phone. */
+@container (max-width:620px){
+  #shipcfd-app .method-compare :is(th,td){padding:7px 5px;min-width:0;overflow-wrap:anywhere}
+  #shipcfd-app .method-compare thead td{width:27%}
+}
+/* Where the page offers a choice of method, its first page is Method and carries the link to the scope. */
+#shipcfd-app.method-choice #panel-hull .scope-link{display:none}
+/* Before a method is chosen the other pages cannot be opened; their entries stay visible. */
+#shipcfd-app .top-nav button.locked{opacity:.55}
+/* An element marked data-methods is shown only for the methods it names. */
+#shipcfd-app[data-method=quick_estimate] [data-methods]:not([data-methods~=quick_estimate]),
+#shipcfd-app[data-method=time_domain] [data-methods]:not([data-methods~=time_domain]){display:none!important}

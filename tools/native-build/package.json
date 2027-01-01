@@ -1,0 +1,8 @@
+{
+  "name": "hullcfd-native-ui-build",
+  "private": true,
+  "dependencies": {
+    "html-minifier-terser": "7.2.0",
+    "terser": "5.44.1"
+  }
+}

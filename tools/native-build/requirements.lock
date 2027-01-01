@@ -1,0 +1,2 @@
+# Build-only CPython 3.12 / x86-64 Linux wheel.
+Cython==3.2.4 --hash=sha256:55b6c44cd30821f0b25220ceba6fe636ede48981d2a41b9bbfe3c7902ce44ea7

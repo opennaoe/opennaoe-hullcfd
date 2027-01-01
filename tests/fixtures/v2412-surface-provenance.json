@@ -1,0 +1,16 @@
+{
+  "runtime": "OpenCFD v2412 patch 260127",
+  "source": "Two-phase tank of 1728 cells, solved with interFoam; not a hull",
+  "time_s": 2,
+  "files": {
+    "v2412-hullSurface.vtp": {
+      "sha256": "fb07040df93c0c8c40efb2e5406db91629e34b6db4ec4c396d1a0286915bb957",
+      "size": 13330
+    },
+    "v2412-interface.vtp": {
+      "sha256": "83b06957f62ab2812dec2f4af6665fd59d0ecc837afc2225e38fa12d684ebb54",
+      "size": 20356
+    }
+  },
+  "writer_source": "src/fileFormats/vtk/write/foamVtkPolyWriter.C:256-259,458-461 (connectivity byte size multiplied by sizeof(label) twice)"
+}

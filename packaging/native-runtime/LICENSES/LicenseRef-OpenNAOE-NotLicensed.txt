@@ -1,0 +1,10 @@
+OpenNAOE name, logo and icons: reservation of rights
+
+Copyright 2026 OpenNAOE
+
+The OpenNAOE name and logo and the icons of the OpenNAOE tools are not licensed
+under the project's software or content licences. In particular, the
+GPL-3.0-or-later, MIT and CC-BY-4.0 declarations on other project files do not
+grant rights to them.
+
+No additional brand-use permission is granted. The licences of other components apply as stated.
